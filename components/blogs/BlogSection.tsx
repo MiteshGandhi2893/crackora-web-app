@@ -14,7 +14,7 @@ export default function BlogsSection({ blogs }: BlogsSectionProps) {
 
   return (
     <section className="py-16 px-4 bg-white">
-      <div className="lg:max-w-6xl sm:max-w-3xl mx-auto">
+      <div className="lg:max-w-7xl sm:max-w-3xl mx-auto">
 
         {/* Header */}
         <div className="flex items-end justify-between mb-10">

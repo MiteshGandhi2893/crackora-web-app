@@ -174,7 +174,7 @@ export function TopPackages() {
         />
         <div className="tp-blob-2 absolute -bottom-40 -right-24 w-[320px] h-80 sm:w-115 sm:h-115 rounded-full blur-[130px] sm:blur-[150px] opacity-70 bg-amber-500/15" />{" "}
       </div>
-      <div className="relative z-10 lg:max-w-6xl sm:max-w-3xl mx-auto ">
+      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto ">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 lg:mb-12 gap-4">
           <div className="flex flex-col gap-3">

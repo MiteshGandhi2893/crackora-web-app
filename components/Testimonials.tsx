@@ -57,7 +57,7 @@ export function Testimonials() {
 
   return (
     <section className="w-full bg-[#f8f7f4] px-6 sm:px-12 lg:px-24 py-16 lg:py-24 relative overflow-hidden">
-      <div className="lg:max-w-6xl sm:max-w-3xl mx-auto">
+      <div className="lg:max-w-7xl sm:max-w-3xl mx-auto">
         {/* Glow */}
         <div className="pointer-events-none absolute bottom-0 left-0 w-[40vw] h-[50vh] rounded-full bg-[radial-gradient(ellipse,rgba(217,119,6,0.06),transparent_65%)]" />
 

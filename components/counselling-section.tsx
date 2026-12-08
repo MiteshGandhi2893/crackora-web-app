@@ -44,7 +44,7 @@ export function CounsellingSection() {
         ))}
       </div>
 
-      <div className="relative z-10 lg:max-w-6xl sm:max-w-3xl mx-auto px-4 ">
+      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto px-4 ">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-14 xl:gap-20">
 
           {/* Left — copy */}

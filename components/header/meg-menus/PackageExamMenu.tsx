@@ -294,6 +294,21 @@ export function PackageMegaMenu({ onClose }: { onClose?: () => void }) {
                       </div>
                     </div>
 
+                    <span className="text-[12px] mb-1 text-gray-500">
+                      {" "}
+                      
+                      {pkg?.expiry_date
+                        ? `Valid Until: ${new Date(pkg.expiry_date).toLocaleDateString(
+                            "en-GB",
+                            {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            },
+                          )
+                        }`: "N/A"}
+                    </span>
+
                     {/* Button always at bottom */}
                     <span className="mt-auto text-xs rounded text-amber-50 bg-amber-600 px-4 py-1.5 mb-1">
                       View Details

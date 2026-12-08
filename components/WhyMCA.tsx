@@ -139,7 +139,7 @@ export function McaJourneySection() {
       </div>
 
       {/* ── content ── */}
-      <div className="relative z-20 lg:max-w-6xl sm:max-w-3xl mx-auto px-4 sm:px-0">
+      <div className="relative z-20 lg:max-w-7xl sm:max-w-3xl mx-auto px-4 sm:px-0">
         {/* header row */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 lg:mb-14">
           <div>

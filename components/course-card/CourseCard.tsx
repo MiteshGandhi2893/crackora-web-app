@@ -23,6 +23,7 @@ export function CoursePackageCard({
     onClose?.();
   };
 
+
   return (
     <div
       className="group relative bg-white rounded-2xl overflow-hidden shadow shadow-amber-600/20
@@ -48,6 +49,16 @@ export function CoursePackageCard({
           <span className="shrink-0 text-[11px] font-semibold font-roboto tracking-wide border border-amber-600 text-amber-700 px-1.5 py-1 bg-amber-50 rounded-md">
             {topPackage.entrance_name}
           </span>
+          <span className="flex text-[12px] gap-2 text-gray-600">
+            <b className="text-amber-700">Valid Until: </b>
+            {topPackage?.expiry_date
+              ? new Date(topPackage.expiry_date).toLocaleDateString("en-GB", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })
+              : "N/A"}
+          </span>
         </div>
 
         <h3 className="text-cyan-900 text-md font-semibold  leading-snug  font-roboto text-center mt-5">
@@ -59,7 +70,7 @@ export function CoursePackageCard({
         {topPackage.what_you_will_get?.length ? (
           <div className="pt-3 border-t border-[#f0ede6] grid grid-cols-2 gap-x-2 gap-y-1 text-gray-500 text-[12.5px]">
             {topPackage.what_you_will_get.map((item, i) => (
-             <span key={`${item}-${i}`} className="truncate">
+              <span key={`${item}-${i}`} className="truncate">
                 {item}
               </span>
             ))}

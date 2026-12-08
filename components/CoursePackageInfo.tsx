@@ -15,13 +15,14 @@ import {
   MenuPackage,
   TeacherSummary,
 } from "@/interfaces/CoursePackage.interface";
-import { BiHeart, BiShareAlt, BiChevronDown, BiRupee } from "react-icons/bi";
+import { BiShareAlt, BiChevronDown, BiRupee } from "react-icons/bi";
 
 import Image from "next/image";
 import { API_BASE_URL } from "@/services/api.service";
 import Link from "next/link";
 import { CoursePackageCard } from "./course-card/CourseCard";
 import { BackToCatalog } from "./BackToCatalog";
+
 // ─── FAQ type ─────────────────────────────────────────────────────────────────
 
 export interface FaqItem {
@@ -31,6 +32,7 @@ export interface FaqItem {
 
 export function parseFaqItems(faq: string | undefined): FaqItem[] {
   if (!faq) return [];
+  if (Array.isArray(faq)) return faq;
   try {
     const parsed = JSON.parse(faq);
     return Array.isArray(parsed) ? (parsed as FaqItem[]) : [];
@@ -153,9 +155,8 @@ function FaqAccordion({ items }: { items: FaqItem[] }) {
   if (!items.length) return null;
 
   return (
-    <section className="mt-10" id="faq-section">
-      {/* {faqItems.length > 0 && <FaqSchema items={faqItems} />} */}
-      <div className="mb-6">
+    <section className=" bg-white p-4" id="faq-section ">
+      <div className="mb-6 ">
         <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-600 mb-1">
           Got questions?
         </p>
@@ -171,7 +172,7 @@ function FaqAccordion({ items }: { items: FaqItem[] }) {
           return (
             <div
               key={i}
-              className={`border-2 rounded-2xl overflow-hidden transition-all duration-200
+              className={`border-2 rounded-2xl overflow-hidden transition-all duration-200 bg-white
                 ${
                   isOpen
                     ? "border-amber-300 shadow-sm"
@@ -186,7 +187,7 @@ function FaqAccordion({ items }: { items: FaqItem[] }) {
                 <span
                   className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center
                     text-xs font-bold transition-colors
-                    ${isOpen ? "bg-amber-500 text-white" : "bg-cyan-50 text-amber-500"}`}
+                    ${isOpen ? "bg-amber-500 text-white" : "bg-cyan-900 text-amber-300"}`}
                 >
                   {i + 1}
                 </span>
@@ -224,7 +225,7 @@ function RelatedPackages({ packages }: { packages: MenuPackage[] }) {
 
   return (
     <section
-      className="lg:max-w-6xl sm:max-w-3xl mx-auto px-6 lg:px-10 pb-20"
+      className="lg:max-w-7xl sm:max-w-3xl mx-auto px-6 lg:px-5 pb-20"
       id="related-packages"
     >
       <div className="mb-6 flex items-end justify-between">
@@ -316,6 +317,53 @@ function PurchaseCardPlaceholder({
 }) {
   const features = getFeatureList(coursePackage);
 
+  const handleWhatsAppShare = () => {
+    const courseUrl = typeof window !== "undefined" ? window.location.href : "";
+
+    const expiryDate = coursePackage.expiry_date
+      ? new Date(coursePackage.expiry_date).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })
+      : "Not specified";
+
+    // const originalPrice = coursePackage.price;
+    // const discountedPrice = coursePackage.discounted_price;
+
+    // const priceText = discountedPrice
+    //   ? `₹${originalPrice} → ₹${discountedPrice}${
+    //       coursePackage.discount_percentage
+    //         ? ` (${coursePackage.discount_percentage}% OFF)`
+    //         : ""
+    //     }`
+    //   : `₹${originalPrice}`;
+
+    // const exams =
+    //   coursePackage.exams_covered?.map((exam) => exam.title).join(", ") ||
+    //   "As mentioned on the course page";
+
+    // const educators =
+    //   coursePackage.teachers?.map((teacher) => teacher.fullname).join(", ") ||
+    //   "";
+
+    const message = `🎓 *${coursePackage.course_name}*
+
+${coursePackage.description || ""}
+
+📅 *Valid Until:* ${expiryDate}
+
+🔗 *Explore Course & Enroll:*
+${courseUrl}
+
+_Clarity Before Confidence._
+Crackora`;
+
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="bg-white border border-[#e8e4dc] rounded-xl overflow-hidden shadow-[0_8px_28px_rgba(5,16,31,0.14)] ">
       {/* Preview image */}
@@ -365,6 +413,18 @@ function PurchaseCardPlaceholder({
             )}
           </div>
         </div>
+        {coursePackage?.expiry_date && (
+          <div className="flex gap-2 text-gray-600 my-2 text-[14px]">
+            <span className="text-amber-500 font-bold">Valid Until: </span>
+            <span>
+              {new Date(coursePackage.expiry_date).toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
+            </span>
+          </div>
+        )}
 
         {/* CTA buttons */}
         <Link href={coursePackage.checkout_link || "#"} target="_blank">
@@ -375,11 +435,16 @@ function PurchaseCardPlaceholder({
         </Link>
 
         <div className="flex items-center justify-center gap-4 mb-4 text-xs text-[#05101f]/50">
-          <button className="flex items-center gap-1.5 hover:text-amber-700 cursor-pointer">
+          {/* <button className="flex items-center gap-1.5 hover:text-amber-700 cursor-pointer">
             <BiHeart className="w-3.5 h-3.5" />
             Wishlist
-          </button>
-          <button className="flex items-center gap-1.5 hover:text-amber-700 cursor-pointer">
+          </button> */}
+
+          <button
+            onClick={handleWhatsAppShare}
+            className="flex items-center gap-1.5 hover:text-green-600 cursor-pointer transition-colors"
+            aria-label="Share course on WhatsApp"
+          >
             <BiShareAlt className="w-3.5 h-3.5" />
             Share
           </button>
@@ -406,12 +471,14 @@ function PurchaseCardPlaceholder({
 
 // ─── Tabs ───────────────────────────────────────────────────────────────────
 
-type TabKey = "overview" | "curriculum" | "instructor" | "reviews";
+type TabKey = "overview" | "curriculum" | "instructor" | "reviews" | "faq";
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "overview", label: "Overview" },
   { key: "curriculum", label: "Curriculum" },
   { key: "instructor", label: "Instructor" },
+  { key: "faq", label: "FAQ" },
+
   // { key: "reviews", label: "Reviews" },
 ];
 
@@ -458,7 +525,7 @@ function PackageTabs({
   }, [activeTab, showCourseTabs]);
 
   return (
-    <div className="relative flex gap-6 border-b border-[#e8e4dc] mb-8 overflow-x-auto">
+    <div className="sticky top-15 lg:top-32 z-20 bg-cyan-900 rounded-b rounded-t shadow flex gap-6 border-b border-[#e8e4dc]  overflow-x-auto p-2 h-10">
       {tabs.map((tab) => (
         <button
           key={tab.key}
@@ -466,10 +533,10 @@ function PackageTabs({
             tabRefs.current[tab.key] = el;
           }}
           onClick={() => onChange(tab.key)}
-          className={`pb-3 text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors duration-200 ${
+          className={` text-sm  font-semibold whitespace-nowrap cursor-pointer transition-colors duration-200 ${
             activeTab === tab.key
-              ? "text-cyan-950"
-              : "text-[#05101f]/40 hover:text-cyan-900"
+              ? "text-amber-300"
+              : "text-cyan-50 hover:text-amber-400"
           }`}
         >
           {tab.label}
@@ -477,7 +544,7 @@ function PackageTabs({
       ))}
 
       <div
-        className="absolute bottom-0 h-[2px] bg-amber-600 transition-all duration-300 ease-out"
+        className="absolute bottom-0 h-[2px] bg-amber-500 transition-all duration-300 ease-out"
         style={{
           left: underline.left,
           width: underline.width,
@@ -510,6 +577,11 @@ export function CoursePackageInfo({
     });
   };
 
+  const scrollToFaq = (offset = 140) => {
+    const el = document.getElementById("faq-section");
+    if (el) window.scrollTo({ top: el.offsetTop - offset, behavior: "smooth" });
+  };
+
   const toggleSubSection = (id: string) => {
     setOpenSubSections((prev) => {
       const next = new Set(prev);
@@ -525,6 +597,8 @@ export function CoursePackageInfo({
     <>
       {/* ── Banner ── */}
       <section className="relative w-full overflow-hidden bg-linear-to-b from-cyan-950 via-cyan-900 to-cyan-800">
+        {faqItems.length > 0 && <FaqSchema items={faqItems} />}
+
         <div className="pointer-events-none absolute inset-0">
           {/* Deep space */}
           <div className="absolute inset-0 bg-[#020617]" />
@@ -556,7 +630,7 @@ export function CoursePackageInfo({
           ))}
         </div>
 
-        <div className="relative z-10 lg:max-w-6xl sm:max-w-3xl mx-auto px-6  py-12 pt-30 lg:pt-45 sm:pt-35">
+        <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto px-6  py-12 pt-30 lg:pt-45 sm:pt-35">
           {/* Always leads to the catalog, whether the student came from a
               catalog card, the header menu, Google or a shared link. */}
           <BackToCatalog />
@@ -599,7 +673,7 @@ export function CoursePackageInfo({
       </section>
 
       {/* ── Body ── */}
-      <div className="lg:max-w-6xl sm:max-w-3xl mx-auto px-6 lg:px-10 relative pb-20">
+      <div className="lg:max-w-7xl sm:max-w-3xl mx-auto px-6  relative pb-20">
         <div className="lg:grid lg:grid-cols-3 lg:gap-8">
           {/*
             Purchase card:
@@ -669,7 +743,9 @@ export function CoursePackageInfo({
                           </span>
                           <span
                             className={`text-[11px]  py-0.5  font-medium ${
-                              isSectionOpen ? "text-amber-300" : " text-amber-700"
+                              isSectionOpen
+                                ? "text-amber-300"
+                                : " text-amber-700"
                             }`}
                           >
                             {section.subSections.length} sub-section
@@ -759,11 +835,9 @@ export function CoursePackageInfo({
               <ContentSectionPlaceholder title="Reviews" />
             )} */}
 
-            {faqItems.length > 0 && (
-              <div className="bg-white border border-gray-200 rounded-2xl shadow-sm px-5 py-6 sm:px-8 sm:py-8 w-full">
-                <FaqAccordion items={faqItems} />
-              </div>
-            )}
+            <div hidden={activeTab !== "faq"}>
+              {faqItems.length > 0 && <FaqAccordion items={faqItems} />}
+            </div>
           </div>
         </div>
       </div>

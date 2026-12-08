@@ -591,7 +591,7 @@ export function PaperSetInfo({ paperSet }: { paperSet: PaperSet }) {
           ))}
         </div>
 
-        <div className="relative z-10 lg:max-w-6xl sm:max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 flex flex-col sm:flex-row gap-8 sm:gap-10 items-center mt-15 lg:mt-25">
+        <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20 flex flex-col sm:flex-row gap-8 sm:gap-10 items-center mt-15 lg:mt-25">
           <div className="flex-1 flex flex-col gap-3 sm:gap-4 text-white text-center sm:text-left">
             <span className="mx-auto sm:mx-0 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-amber-400 bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full w-fit">
               Previous year papers
@@ -623,7 +623,7 @@ export function PaperSetInfo({ paperSet }: { paperSet: PaperSet }) {
         </div>
       </section>
 
-      <div className="lg:max-w-6xl sm:max-w-3xl mx-auto px-4 lg:px-10 py-8 lg:py-12 flex flex-col gap-8">
+      <div className="lg:max-w-7xl sm:max-w-3xl mx-auto px-4 lg:px-5 py-8 lg:py-12 flex flex-col gap-8">
         {/* Papers by year */}
         <div className="w-full flex flex-col gap-6">
           {years.map((year) => (

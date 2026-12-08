@@ -252,7 +252,7 @@ export function ExamInfo({ exam }: { exam: Exam }) {
           </div>
 
           <div
-            className="relative z-10 h-full lg:max-w-6xl sm:max-w-3xl mx-auto px-6 lg:px-10  sm:py-20 lg:mt-25 py-20
+            className="relative z-10 h-full lg:max-w-7xl sm:max-w-3xl mx-auto px-6 lg:px-5  sm:py-20 lg:mt-25 py-20
                           flex flex-col sm:flex-row gap-10 items-center sm:items-center"
           >
             {/* Title block */}
@@ -294,7 +294,7 @@ export function ExamInfo({ exam }: { exam: Exam }) {
         </section>
 
         {/* ── Body ─────────────────────────────────────────── */}
-        <div className="lg:max-w-6xl sm:max-w-3xl mx-auto px-4 lg:px-10 py-8 lg:py-12 flex gap-6 items-start">
+        <div className="lg:max-w-7xl sm:max-w-3xl mx-auto px-4 lg:px-5 py-8 lg:py-12 flex gap-6 items-start">
           {/* ── Desktop TOC sidebar ── */}
           <aside
             className="hidden lg:flex w-72 shrink-0 flex-col sticky top-16

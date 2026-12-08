@@ -174,7 +174,7 @@ export default async function BlogListPage({ searchParams }: PageProps) {
         </div>
       </section>
 
-      <div className="lg:max-w-6xl sm:max-w-3xl mx-auto px-4 py-12">
+      <div className="lg:max-w-7xl sm:max-w-3xl mx-auto px-4 py-12">
         {/* Filters — Suspense needed because BlogFilters uses useSearchParams inside */}
         <Suspense fallback={<div className="h-20" />}>
           <BlogFilters currentTag={tag} currentSearch={search} />

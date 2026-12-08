@@ -5,12 +5,14 @@
 export const THESIS_CONTENT = {
   eyebrow: "MCA ENTRANCE · COLLEGE · CAREER",
 
-  title: "Crack the exam.",
+  title: "India's Best MCA ",
 
-  titleAccent: "We'll cover the rest of the journey.",
+  titleAccent: "Learning Destination",
+
+  subTtile: "– From Entrance to Dream Job",
 
   description:
-    "Prepare for your MCA entrance, understand your college options, and make better decisions at every step — with practical guidance built around the journey from entrance to career.",
+    "Prepare for NIMCET, MAH MCA CET & CUET PG with expert guidance, mock tests and study resources. Explore colleges, navigate admissions, build your resume, optimise your LinkedIn profile and get career guidance to take your next step with confidence.",
 
   offerBadges: [
     "Entrance Preparation",

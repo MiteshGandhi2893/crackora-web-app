@@ -14,6 +14,7 @@ import { RiGraduationCapFill } from "react-icons/ri";
 import { GrPersonalComputer } from "react-icons/gr";
 import { LatestBlogCard } from "./bento-cards/LatestBlogCard";
 import { LatestYoutubeCard } from "./LatestYoutubeCard";
+import { UpcomingWebinar } from "./bento-cards/UpcomingWebinar";
 
 export function HeroBanner({ className = "" }: { className?: string }) {
   return (
@@ -56,16 +57,19 @@ export function HeroBanner({ className = "" }: { className?: string }) {
           {/* Left: thesis */}
           <div className="flex min-w-0 flex-1 flex-col justify-center gap-5">
             <div className="flex flex-col gap-3">
-              <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-orange-700">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-600">
                 {THESIS_CONTENT.eyebrow}
               </span>
-              <h1 className="font-roboto text-[1.8rem] font-bold leading-tight text-cyan-900 sm:text-[2.1rem] lg:text-[2.4rem]">
-                {THESIS_CONTENT.title}{" "}
-                <span className="font-display italic text-amber-600">
-                  {THESIS_CONTENT.titleAccent}
+              <h1 className="font-roboto text-[2rem] font-bold leading-17 text-cyan-900/90 sm:text-[2.1rem] lg:text-[3.9rem] flex flex-col">
+                <span>
+                  {THESIS_CONTENT.title}
+                  <span className="font-display text-amber-600/75">
+                          {THESIS_CONTENT.titleAccent}
+                  </span>
                 </span>
+              
               </h1>
-              <p className="max-w-xl font-roboto text-[.9rem] font-medium leading-relaxed text-stone-600 lg:text-[1rem]">
+              <p className="max-w-xl font-sans text-[.9rem] font-medium leading-relaxed tracking-wider text-stone-600 lg:text-[1rem]">
                 {THESIS_CONTENT.description}
               </p>
             </div>
@@ -75,7 +79,7 @@ export function HeroBanner({ className = "" }: { className?: string }) {
                 <a
                   href={THESIS_CONTENT.primaryCta.href}
                   target="_blank"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded bg-amber-600 px-5 py-2.5 font-roboto text-sm font-semibold text-cyan-50 transition-all duration-300 hover:scale-[1.03] hover:bg-cyan-900 sm:w-fit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded bg-amber-600 px-5 py-2.5 font-roboto text-sm font-semibold text-cyan-50 transition-all duration-300 hover:scale-[1.03] hover:bg-amber-700 sm:w-fit"
                 >
                   {THESIS_CONTENT.primaryCta.label}
                 </a>
@@ -94,7 +98,7 @@ export function HeroBanner({ className = "" }: { className?: string }) {
           <div className="w-full shrink-0 border-t border-stone-200 pt-5 lg:w-[360px] lg:self-end lg:border-t-0 lg:pt-0 xl:w-[400px]">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
               <LatestBlogCard />
-              <LatestYoutubeCard />
+              <UpcomingWebinar />
             </div>
           </div>
         </div>

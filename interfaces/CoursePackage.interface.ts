@@ -10,7 +10,7 @@ export const ALLOWED_LINK_TARGETS: Record<PackageCategory, PackageCategory[]> =
     ebook: [],
     mock_test: ["ebook"],
     self_study: ["mock_test", "ebook"],
-    live_course: ["self_study", "mock_test", "ebook"]
+    live_course: ["self_study", "mock_test", "ebook"],
   };
 
 export interface LinkedPackageSummary {
@@ -72,7 +72,7 @@ export interface TeacherSummary {
   avatar?: string;
   designation?: string;
   qualifications?: string[];
-  skills?:string[];
+  skills?: string[];
   affiliation?: string;
   bio?: string;
 }
@@ -140,7 +140,6 @@ export interface CoursePackage {
   syllabus_topics?: string[];
   difficulty_level?: "Easy" | "Moderate" | "Hard" | "Mixed";
 
-
   // SEO / meta
   meta_title?: string;
   meta_description?: string;
@@ -165,4 +164,5 @@ export interface MenuPackage {
   checkout_link?: string;
   what_you_will_get?: [string];
   discount_percentage?: number;
+  expiry_date?: Date;
 }
