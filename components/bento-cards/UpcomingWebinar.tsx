@@ -6,7 +6,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { API_BASE_URL } from "@/services/api.service";
 
 export function UpcomingWebinar({ className = "" }: { className?: string }) {
   // const [latestBlog, setLatestBlog] = useState<BlogListItem | null>(null);
@@ -15,7 +14,7 @@ export function UpcomingWebinar({ className = "" }: { className?: string }) {
 
   const shell = `
     flex h-full w-full min-w-0 flex-col gap-3 lg:flex-row
-    rounded-2xl border border-stone-200 bg-cyan-900 p-4
+    rounded-2xl border border-stone-200 bg-cyan-900 lg:p-2 p-1
     ${className}
   `;
 
@@ -40,18 +39,17 @@ export function UpcomingWebinar({ className = "" }: { className?: string }) {
       className={`group transition-all duration-300 hover:border-amber-300 hover:shadow-md ${shell}`}
     >
       {/* Image frame */}
-      <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl lg:w-50 lg:h-50">
+      <div className="relative  w-full shrink-0  rounded-xl lg:w-40 h-50 ">
         <Image
-          src={`${API_BASE_URL}/public/webinar.jpeg`}
+          src={"/webinar.jpeg"}
           alt="MCA in the AI Era: Future proof your career - 10 december 2026"
           fill
-          sizes="(max-width: 1024px) 50vw, 144px"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 
       {/* Content */}
-      <div className="flex min-w-0 flex-1 flex-col lg:justify-center">
+      <div className="lg:flex hidden min-w-0 flex-1 flex-col lg:justify-center">
         <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-400">
           Upcoming Webinar
         </span>
@@ -59,6 +57,10 @@ export function UpcomingWebinar({ className = "" }: { className?: string }) {
         <h3 className="mt-0.5 l text-[13px] font-semibold leading-snug text-cyan-50 sm:text-sm">
           MCA in the AI Era: Future Proof Your Career
         </h3>
+
+        <h4 className="mt-0.5 l text-[13px] leading-snug text-cyan-50 sm:text-sm">
+          <b className="text-amber-400">By:</b> Mitesh Sir <span className="text-amber-100">(Software Engineer)</span>
+        </h4>
 
         <h4 className="mt-5 l text-[13px] leading-snug text-cyan-50 sm:text-sm">
           <b className="text-amber-400">Date:</b> 10 December, 2026

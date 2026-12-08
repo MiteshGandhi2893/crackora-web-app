@@ -60,7 +60,7 @@ export function HeroBanner({ className = "" }: { className?: string }) {
               <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-600">
                 {THESIS_CONTENT.eyebrow}
               </span>
-              <h1 className="font-roboto text-[2rem] font-bold leading-17 text-cyan-900/90 sm:text-[2.1rem] lg:text-[3.9rem] flex flex-col">
+              <h1 className="font-roboto text-[2.9rem]  font-bold leading-12 lg:leading-17 text-cyan-900/90 sm:text-[2.9rem] lg:text-[3.9rem] flex flex-col">
                 <span>
                   {THESIS_CONTENT.title}
                   <span className="font-display text-amber-600/75">
