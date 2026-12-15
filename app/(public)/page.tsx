@@ -113,7 +113,9 @@ export default function Home() {
       <DemoLectures />
       <McaJourneySection />
       <ToolsSection />
+      {/* <FoundersFocus/> */}
       <CounsellingSection />
+
       <Testimonials />
     </>
   );

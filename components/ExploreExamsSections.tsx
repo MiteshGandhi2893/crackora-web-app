@@ -110,11 +110,11 @@ export function ExploreExamsSection() {
 
   return (
     <section className="bg-[#f8f7f4] py-14 lg:px-5 px-10 sm:px-8">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h2 className="font-serif text-3xl lg:text-4xl xl:text-5xl text-cyan-900 leading-tight tracking-tight">
-            MCA Exams we <span className="text-amber-600">Cover</span>
+          <h2 className="font-serif text-3xl lg:text-4xl xl:text-5xl text-cyan-900/90 leading-tight tracking-tight">
+            MCA Exams  <span className="text-amber-600">We Cover</span>
           </h2>
           <p className="text-sm text-[#05101f]/60 mt-1">
             {loading ? "Loading exams..." : ``}
@@ -162,7 +162,7 @@ export function ExploreExamsSection() {
         )}
 
         {/* Card grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 ">
           {loading &&
             Array.from({ length: 8 }).map((_, i) => (
               <div
@@ -183,9 +183,9 @@ export function ExploreExamsSection() {
                 key={exam.slug}
                 onClick={() => handleExamClick(exam.slug)}
                 data-examcard={exam.title}
-                className="group flex flex-col items-center text-center gap-2 bg-white border border-[#e8e4dc] hover:border-amber-300 rounded-xl p-4 transition-all duration-200 shadow-[0_4px_16px_rgba(5,16,31,0.05)] hover:shadow-[0_4px_16px_rgba(5,16,31,0.12)] hover:-translate-y-0.5 cursor-pointer"
+                className="group flex flex-col items-center text-center gap-2  bg-white border border-[#e8e4dc] hover:border-amber-300 rounded-xl p-6 transition-all duration-200 shadow-[0_4px_16px_rgba(5,16,31,0.05)] hover:shadow-[0_4px_16px_rgba(5,16,31,0.12)] hover:-translate-y-0.5 cursor-pointer"
               >
-                <div className="relative w-12 h-12 rounded-lg overflow-hidden border border-[#e8e4dc] bg-[#f8f7f4] shrink-0">
+                <div className="relative w-18 h-18 rounded-lg overflow-hidden border border-[#e8e4dc] bg-[#f8f7f4] shrink-0">
                   <Image
                     src={`${API_BASE_URL}/public/${exam.icon || ""}`}
                     alt={exam.title || ""}
@@ -196,7 +196,7 @@ export function ExploreExamsSection() {
                 </div>
 
                 <p
-                  className="text-[13px] font-semibold text-cyan-900 group-hover:text-amber-600 transition-colors leading-snug"
+                  className="text-[13px] lg:text-lg font-semibold text-cyan-900/80 font-roboto group-hover:text-amber-600 transition-colors leading-snug"
                   data-examcard-title={exam.title}
                 >
                   {exam.title}
@@ -208,12 +208,12 @@ export function ExploreExamsSection() {
                     entrance name) */}
                 {activeFilter === "all" &&
                   exam.entranceTitle !== exam.title && (
-                    <span className="text-[10px] uppercase tracking-wide text-amber-800/80 font-semibold">
+                    <span className="text-[10px] uppercase tracking-wider text-amber-600/90 font-semibold">
                       {exam.entranceTitle}
                     </span>
                   )}
 
-                <span className="text-[11px] text-[#05101f]/60 line-clamp-2">
+                <span className="text-[13px] text-[#05101f]/60 line-clamp-2">
                   {exam.description || "Syllabus, mock tests & analytics"}
                 </span>
               </button>

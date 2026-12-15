@@ -110,7 +110,7 @@ export function Footer() {
       </div>
 
       {/* ── Content ── */}
-      <div className="relative z-10 mx-auto px-5 sm:px-6 lg:px-8 lg:max-w-6xl sm:max-w-3xl">
+      <div className="relative z-10 mx-auto px-5 sm:px-6 lg:px-8 lg:max-w-7xl sm:max-w-3xl">
         <div className="py-10 sm:py-12 lg:py-14">
           {/* ── Main grid ── */}
           <div

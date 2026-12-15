@@ -69,7 +69,7 @@ export function HeroBanner() {
         className="pointer-events-none absolute -top-56 -left-40 h-[640px] w-[640px] rounded-full opacity-25 blur-3xl animate-[spin_34s_linear_infinite] bg-[conic-gradient(from_0deg,theme(colors.cyan.500),theme(colors.emerald.500),theme(colors.amber.400),theme(colors.violet.500),theme(colors.cyan.500))]"
       />
 
-      <div className="relative z-10 lg:max-w-6xl sm:max-w-3xl mx-auto px-5 lg:px-0 pt-24 lg:pt-32 pb-12 lg:pb-16">
+      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto px-5 lg:px-0 pt-24 lg:pt-32 pb-12 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-5 lg:auto-rows-[1fr]">
           {/* Thesis cell — headline, subcopy, primary CTA, socials */}
           <BentoCard className="lg:col-span-2 lg:row-span-2 p-7 lg:p-10 flex flex-col justify-between">
@@ -77,7 +77,7 @@ export function HeroBanner() {
               <span className="inline-block text-[11px] tracking-[0.14em] uppercase text-amber-300/80 font-medium mb-5">
                 {THESIS_CONTENT.eyebrow}
               </span>
-              <h1 className="font-roboto text-[2rem] sm:text-[2.4rem] lg:text-[2.75rem] font-bold leading-tight text-white">
+              <h1 className="font-roboto text-[2rem] sm:text-[2.4rem] lg:text-[4rem] font-bold leading-tight text-white">
                 {THESIS_CONTENT.title}{" "}
                 <span className="text-amber-400 font-display italic">
                   {THESIS_CONTENT.titleAccent}

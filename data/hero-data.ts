@@ -3,16 +3,37 @@
 // the component so copy / CTAs are a one-file edit.
 
 export const THESIS_CONTENT = {
-  eyebrow: "MCA Entrance . career mentorship",
-  title: "Crack the exam.",
-  titleAccent: "We'll cover the rest of the journey.",
-  description:
-    "Structured prep for MCA entrance exams, real course packages, and mentorship through college, academics and placement — from someone who's actually worked the roles you're aiming for.",
-  offerBadges: ["MCA Entrance",  "College Counselling", "MCA Academics", "Placement Prep"],
-  // Points at the packages card below, not a page that doesn't exist yet.
-  primaryCta: { label: "Try Free Mock Test", href: "#courses-packages" },
-};
+  eyebrow: "MCA ENTRANCE · COLLEGE · CAREER",
 
+  title: "India's Best MCA ",
+
+  titleAccent: "Learning Destination",
+
+  subTtile: "– From Entrance to Dream Job",
+
+  description:
+    "Prepare for NIMCET, MAH MCA CET & CUET PG with expert guidance, mock tests and study resources. Explore colleges, navigate admissions, build your resume, optimise your LinkedIn profile and get career guidance to take your next step with confidence.",
+
+  offerBadges: [
+    "Entrance Preparation",
+    "Free Mock Tests",
+    "College Guidance",
+    "Career Direction",
+  ],
+
+  primaryCta: {
+    label: "Try Free Mock Test",
+    href:
+      "https://learn.crackora.com/learn/NIMCET-2026-FREE-Mock-Test-with-Detailed-Solutions",
+  },
+
+    secondaryCta: {
+    label: "Explore Courses",
+    href:
+      "/courses",
+  },
+  
+};
 export const JOURNEY_CONTENT = {
   eyebrow: "Beyond the exam",
   title: "The MCA journey",

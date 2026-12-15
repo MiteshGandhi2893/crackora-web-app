@@ -28,7 +28,7 @@ const CATEGORY_META: Record<
   }
 > = {
   live_course: {
-    label: "Live Course",
+    label: "Live + Doubt Sessions",
     icon: BiBroadcast,
     accent: "bg-rose-600",
     light: "bg-rose-600/10",
@@ -106,27 +106,23 @@ function ComingSoon() {
 export function TopPackages() {
   const [topPackages, setTopPackages] = useState<MenuPackage[]>([]);
   const [activeCategory, setActiveCategory] =
-    useState<PackageCategory>("live_course");
+    useState<PackageCategory>("live_course")
   const [activeEntrance, setActiveEntrance] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    packageService
-      .getActiveTopPackages()
-      .then((packages) => {
-        setTopPackages(packages);
-        if (packages.length > 0) {
-          const firstCategory =
-            CATEGORY_ORDER.find((c) =>
-              packages.some((p: { category: string }) => p.category === c),
-            ) ?? "live_course";
-          setActiveCategory(firstCategory);
-          setActiveEntrance(packages[0].entrance_id);
-        }
-      })
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, []);
+ useEffect(() => {
+  packageService
+    .getActiveTopPackages()
+    .then((packages) => {
+      setTopPackages(packages);
+
+      if (packages.length > 0) {
+        setActiveEntrance(packages[0].entrance_id);
+      }
+    })
+    .catch(console.error)
+    .finally(() => setLoading(false));
+}, []);
 
   const entrances = useMemo<Entrance[]>(() => {
     const map = new Map<string, Entrance>();
@@ -178,7 +174,7 @@ export function TopPackages() {
         />
         <div className="tp-blob-2 absolute -bottom-40 -right-24 w-[320px] h-80 sm:w-115 sm:h-115 rounded-full blur-[130px] sm:blur-[150px] opacity-70 bg-amber-500/15" />{" "}
       </div>
-      <div className="relative z-10 lg:max-w-6xl sm:max-w-3xl mx-auto ">
+      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto ">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 lg:mb-12 gap-4">
           <div className="flex flex-col gap-3">

@@ -12,7 +12,7 @@ import { BiRupee } from "react-icons/bi";
 
 const PACKAGE_TYPE_LABELS: Record<PackageCategory, string> = {
   self_study: "Self Study Courses",
-  live_course: "Live Batches",
+  live_course: "Live + Doubt Sessions",
   mock_test: "Mock Tests",
   ebook: "E-books",
 };
@@ -79,6 +79,7 @@ export function PackageMegaMenu({ onClose }: { onClose?: () => void }) {
   // Keep activeCategory valid whenever the entrance (and its tabs) changes
   useEffect(() => {
     if (categoryTabs.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveCategory(null);
       return;
     }
@@ -292,6 +293,21 @@ export function PackageMegaMenu({ onClose }: { onClose?: () => void }) {
                         )}
                       </div>
                     </div>
+
+                    <span className="text-[12px] mb-1 text-gray-500">
+                      {" "}
+                      
+                      {pkg?.expiry_date
+                        ? `Valid Until: ${new Date(pkg.expiry_date).toLocaleDateString(
+                            "en-GB",
+                            {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            },
+                          )
+                        }`: "N/A"}
+                    </span>
 
                     {/* Button always at bottom */}
                     <span className="mt-auto text-xs rounded text-amber-50 bg-amber-600 px-4 py-1.5 mb-1">

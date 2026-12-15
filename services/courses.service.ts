@@ -86,7 +86,7 @@ function buildFormData(data: CoursePackage): FormData {
   formData.append("entrance_name", String(data.entrance_name ?? ""));
   formData.append("course_name", data.course_name);
   formData.append("description", data.description || "");
-  formData.append(
+  formData.append( 
     "expiry_date",
     data.expiry_date ? new Date(data.expiry_date).toISOString() : "",
   );

@@ -61,7 +61,7 @@ function Breadcrumbs({ title }: { title: string }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="lg:max-w-6xl sm:max-w-3xl mx-auto px-6 pt-6"
+      className="lg:max-w-7xl sm:max-w-3xl mx-auto px-6 pt-6"
     >
       <ol className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs text-gray-400">
         <li>
@@ -167,7 +167,7 @@ export default async function BlogDetailPage({
         {/* ── Cover image hero ──────────────────────────────── */}
         {blog.cover_image && (
           <div className="h-100 sm:h-96 md:h-120 bg-cyan-900 mt-4">
-            <div className="relative lg:max-w-6xl sm:max-w-3xl h-full m-auto ">
+            <div className="relative lg:max-w-7xl sm:max-w-3xl h-full m-auto ">
               <Image
                 src={`${API_BASE_URL}/public${blog.cover_image}`}
                 alt={blog.title}
@@ -347,7 +347,7 @@ export default async function BlogDetailPage({
         )}
 
         {/* ── Main content ─────────────────────────────────── */}
-        <div className="lg:max-w-6xl sm:max-w-3xl mx-auto px-6 pt-12 pb-6">
+        <div className="lg:max-w-7xl sm:max-w-3xl mx-auto px-6 pt-12 pb-6">
           {/* Categories */}
           {/* {blog.categories && blog.categories.length > 0 && (
             <div className="flex gap-2.5 flex-wrap mb-10">

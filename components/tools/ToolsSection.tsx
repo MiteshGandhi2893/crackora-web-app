@@ -35,7 +35,7 @@ export function ToolsSection() {
         }}
       />
 
-      <div className="relative z-10 lg:max-w-6xl sm:max-w-3xl mx-auto px-4 sm:px-0">
+      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto px-4 sm:px-0">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 xl:gap-20 items-center">
 
           {/* LEFT */}

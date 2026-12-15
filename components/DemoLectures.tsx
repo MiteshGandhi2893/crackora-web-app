@@ -1078,7 +1078,7 @@ export function DemoLectures() {
 
   return (
     <section className="w-full bg-[#f8f7f4] py-16 lg:py-24 lg:px-0 px-7 relative overflow-hidden">
-      <div className="lg:max-w-6xl sm:max-w-3xl mx-auto">
+      <div className="lg:max-w-7xl sm:max-w-3xl mx-auto">
         <div className="pointer-events-none absolute top-0 right-0 w-[40vw] h-[50vh] rounded-full bg-[radial-gradient(ellipse,rgba(8,60,100,0.05),transparent_65%)]" />
 
         {/* Header */}
