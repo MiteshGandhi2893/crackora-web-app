@@ -27,6 +27,11 @@ const nextConfig: NextConfig = withBundleAnalyzer({
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+       {
+        protocol: "https",
+        hostname: "swiperjs.com",
+        pathname: "/demos/images/**",
+      },
     ],
   },
   experimental: {

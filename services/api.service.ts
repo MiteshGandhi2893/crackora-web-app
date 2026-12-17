@@ -195,7 +195,9 @@ export async function unwrap<T>(promise: Promise<ApiResponse<T>>): Promise<T> {
 
 // ─── Public API surface (identical signatures to original) ───────────────────
 export const apiService = {
-  getPublicAsset: (path: string) => `${API_BASE_URL}/public${path}`,
+  getPublicAsset: (path: string) => {
+    console.log(`${API_BASE_URL}/public${path}`)
+    return `${API_BASE_URL}/public${path}`},
 
   get: <T>(endpoint: string, headers?: HeadersInit) =>
     apiRequest<T>(endpoint, { method: "GET", headers }),

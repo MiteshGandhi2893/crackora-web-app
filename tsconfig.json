@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "components/HeroSlider.tsx"  ],
+, "components/HeroSlidesCarousel.tsx"  ],
   "exclude": ["node_modules"]
 }
