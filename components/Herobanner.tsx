@@ -18,6 +18,8 @@ export async function HeroBanner({
 
   try {
     slides = await heroSlidesService.list();
+    console.log("Hero slides:", slides);
+console.log("Slide count:", slides.length);
   } catch (error) {
     console.error("Failed to fetch hero slides:", error);
   }
