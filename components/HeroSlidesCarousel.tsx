@@ -16,7 +16,16 @@ type Props = {
 };
 
 export function HeroSlidesCarousel({ slides }: Props) {
+
   if (!slides.length) return null;
+  console.table(
+  slides.map((slide, index) => ({
+    index,
+    id: slide.id,
+    imagePath: slide.imagePath,
+    imageUrl: apiService.getPublicAsset(slide.imagePath),
+  }))
+);
 
   return (
     <div
