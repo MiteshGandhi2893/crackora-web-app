@@ -28,7 +28,6 @@ console.log("Slide count:", slides.length);
     <section
       className={`relative isolate flex w-full items-center overflow-hidden bg-[#020617] py-30 lg:py-50 lg:pb-25 ${className}`}
     >
-      HELLKEOWJIKMSDKSJI"DOJMSKLDN:KJNSFK
       {/* Background */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(8,51,80,1),transparent_60%)]" />
