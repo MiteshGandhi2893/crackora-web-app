@@ -18,9 +18,6 @@ type Props = {
 export function HeroSlidesCarousel({ slides }: Props) {
 
   if (!slides.length) return null;
-console.log("Hero slides:", slides);
-console.log("Slide count:", slides.length);
-
   return (
     <div
       className="
