@@ -56,6 +56,7 @@ interface RequestOptions {
   headers?: HeadersInit;
   withAuth?: boolean; // default true
   responseType?: "json" | "blob"; // default "json"
+  cache?: RequestCache; // opt-in; left unset, caching behaves as before
   _isRetry?: boolean; // internal — prevents infinite refresh loop
 }
 
@@ -68,6 +69,7 @@ const apiRequest = async <T>(
     headers,
     withAuth = true,
     responseType = "json",
+    cache,
     _isRetry = false,
   }: RequestOptions,
 ): Promise<ApiResponse<T>> => {
@@ -88,6 +90,7 @@ const apiRequest = async <T>(
       },
       credentials: "include",
       body: body ? JSON.stringify(body) : undefined,
+      ...(cache ? { cache } : {}),
     });
 
     // ── 401 handling ─────────────────────────────────────────────────────────
@@ -115,6 +118,7 @@ const apiRequest = async <T>(
             headers,
             withAuth,
             responseType,
+            cache,
             _isRetry: true,
           });
         } catch {
@@ -172,6 +176,10 @@ const apiRequest = async <T>(
 
     return { success: true, data: responseData, status: response.status };
   } catch (error) {
+    // Next.js throws this during the build to mark a page as dynamic (which a
+    // "no-store" fetch does). Swallowing it would prerender the page without data.
+    if ((error as any)?.digest === "DYNAMIC_SERVER_USAGE") throw error;
+
     console.error("Network Error:", error);
     return {
       success: false,
@@ -193,14 +201,13 @@ export async function unwrap<T>(promise: Promise<ApiResponse<T>>): Promise<T> {
   return res.data;
 }
 
-// ─── Public API surface (identical signatures to original) ───────────────────
+// ─── Public API surface ──────────────────────────────────────────────────────
 export const apiService = {
-  getPublicAsset: (path: string) => {
-    console.log(`${API_BASE_URL}/public${path}`)
-    return `${API_BASE_URL}/public${path}`},
+  getPublicAsset: (path: string) => `${API_BASE_URL}/public${path}`,
 
-  get: <T>(endpoint: string, headers?: HeadersInit) =>
-    apiRequest<T>(endpoint, { method: "GET", headers }),
+  // `cache` is optional, so existing get() calls are unaffected
+  get: <T>(endpoint: string, headers?: HeadersInit, cache?: RequestCache) =>
+    apiRequest<T>(endpoint, { method: "GET", headers, cache }),
 
   post: <T>(endpoint: string, body: any, headers?: HeadersInit) =>
     apiRequest<T>(endpoint, { method: "POST", body, headers }),
