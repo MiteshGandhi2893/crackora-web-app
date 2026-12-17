@@ -27,10 +27,12 @@ export async function HeroBanner({
       className={`relative isolate flex w-full items-center overflow-hidden bg-[#020617] py-30 lg:py-50 lg:pb-25 ${className}`}
     >
       {/* Background */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+     <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[#020617]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(8,51,80,1),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(20,83,45,0.22),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(20,83,45,0.22),transparent_4600%)]" />
         <div className="absolute inset-0 bg-black/30" />
+
 
         {STARS.map((s) => (
           <span

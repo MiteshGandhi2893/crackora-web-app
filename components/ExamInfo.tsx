@@ -355,7 +355,7 @@ export function ExamInfo({ exam }: { exam: Exam }) {
         {showTopBtn && (
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-1.5
+            className="fixed bottom-6 right-20 z-50 flex items-center gap-1.5
                        bg-cyan-900 hover:bg-cyan-800 text-white text-xs font-bold
                        px-4 py-2.5 rounded-full shadow-lg transition-colors"
           >

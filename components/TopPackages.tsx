@@ -27,6 +27,26 @@ const CATEGORY_META: Record<
     glow: string; // rgba used for the ambient background blob
   }
 > = {
+    mock_test: {
+    label: "Mock Test Series",
+    icon: BiTask,
+    accent: "bg-teal-600",
+    light: "bg-teal-600/10",
+    soft: "bg-teal-50",
+    ring: "border-teal-200",
+    text: "text-teal-700",
+    glow: "rgba(13,148,136,0.20)",
+  },
+   ebook: {
+    label: "Ebook",
+    icon: BiBook,
+    accent: "bg-amber-600",
+    light: "bg-amber-600/10",
+    soft: "bg-amber-50",
+    ring: "border-amber-200",
+    text: "text-amber-700",
+    glow: "rgba(217,119,6,0.20)",
+  },
   live_course: {
     label: "Live + Doubt Sessions",
     icon: BiBroadcast,
@@ -47,33 +67,15 @@ const CATEGORY_META: Record<
     text: "text-indigo-700",
     glow: "rgba(79,70,229,0.20)",
   },
-  mock_test: {
-    label: "Mock Test Series",
-    icon: BiTask,
-    accent: "bg-teal-600",
-    light: "bg-teal-600/10",
-    soft: "bg-teal-50",
-    ring: "border-teal-200",
-    text: "text-teal-700",
-    glow: "rgba(13,148,136,0.20)",
-  },
-  ebook: {
-    label: "Ebook",
-    icon: BiBook,
-    accent: "bg-amber-600",
-    light: "bg-amber-600/10",
-    soft: "bg-amber-50",
-    ring: "border-amber-200",
-    text: "text-amber-700",
-    glow: "rgba(217,119,6,0.20)",
-  },
+
+ 
 };
 
 const CATEGORY_ORDER: PackageCategory[] = [
-  "live_course",
-  "self_study",
   "mock_test",
   "ebook",
+  "live_course",
+  "self_study",
 ];
 
 interface Entrance {
@@ -106,7 +108,7 @@ function ComingSoon() {
 export function TopPackages() {
   const [topPackages, setTopPackages] = useState<MenuPackage[]>([]);
   const [activeCategory, setActiveCategory] =
-    useState<PackageCategory>("live_course")
+    useState<PackageCategory>("mock_test")
   const [activeEntrance, setActiveEntrance] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -180,10 +182,10 @@ export function TopPackages() {
           <div className="flex flex-col gap-3">
             <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-amber-600 font-sans">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
-              Top MCA Packages
+              Prepare Smarter
             </span>
             <h2 className="font-serif text-3xl lg:text-4xl xl:text-5xl text-cyan-900 leading-tight tracking-tight">
-              Students Already <span className="text-amber-600">Bought</span>
+              Popular MCA <span className="text-amber-600">Packages</span>
             </h2>
             <div className="h-[2px] w-12 bg-amber-500 rounded-full" />
           </div>
@@ -282,7 +284,7 @@ export function TopPackages() {
                       className="!pb-1 [&_.swiper-wrapper]:items-stretch"
                     >
                       {activePackages.map((pkg) => (
-                        <SwiperSlide key={pkg.id} className="!h-auto">
+                        <SwiperSlide key={pkg.id} className="!h-130 !w-95">
                           <CoursePackageCard topPackage={pkg} />
                         </SwiperSlide>
                       ))}

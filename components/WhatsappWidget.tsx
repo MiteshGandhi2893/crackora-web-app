@@ -69,7 +69,7 @@ export function WhatsAppWidget() {
           "
         >
           {/* Header */}
-          <div className="bg-green-500 text-white p-4 flex items-center justify-between">
+          <div className="bg-green-600 text-white p-4 flex items-center justify-between">
             <div>
               <h3 className="font-semibold text-lg">
                 Crackora Support
@@ -116,14 +116,14 @@ export function WhatsAppWidget() {
       <button
         onClick={() => setOpen(!open)}
         className="
-          fixed bottom-5 right-5 z-50
-          bg-green-500 text-white
-          p-4 rounded-full shadow-xl
+          fixed bottom-5 right-2 z-50
+          bg-green-600 text-white
+          p-3 rounded-full shadow-xl
           hover:scale-105 transition
           cursor-pointer
         "
       >
-        <BiLogoWhatsapp size={22} />
+        <BiLogoWhatsapp size={30} />
       </button>
     </>
   );
