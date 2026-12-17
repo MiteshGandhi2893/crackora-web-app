@@ -90,7 +90,7 @@ export function ExploreExamsSection() {
     });
 
   return (
-    <section className="bg-[#f8f7f4] py-20 px-4 sm:px-8 lg:px-5">
+    <section className="bg-[#f8f7f4] py-20 px-4 sm:px-8 lg:px-5 scroll-mt-24" id="examsSection">
       <div className="max-w-7xl mx-auto">
         <h2 className="mb-5 font-serif text-2xl lg:text-3xl xl:text-4xl text-cyan-900/90 leading-tight tracking-tight">
           MCA Exams <span className="text-amber-600">We Cover</span>

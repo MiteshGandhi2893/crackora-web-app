@@ -118,7 +118,7 @@ export function McaJourneySection() {
   const [navNextEl, setNavNextEl] = useState<HTMLButtonElement | null>(null);
 
   return (
-    <section className="relative w-full overflow-hidden isolate py-16 lg:py-24 lg:px-0 px-5">
+    <section className="relative w-full overflow-hidden isolate py-16 lg:py-24 lg:px-0 px-5 scroll-mt-24" id="whyMCA">
       {/* ── background ── */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[#020617]" />

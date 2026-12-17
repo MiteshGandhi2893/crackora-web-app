@@ -91,7 +91,6 @@ export async function HeroBanner({
               <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <a
                   href={THESIS_CONTENT.primaryCta.href}
-                  target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded bg-amber-600 px-5 py-2.5 font-roboto text-sm font-semibold text-cyan-50 transition-all duration-300 hover:scale-[1.03] hover:bg-amber-700 sm:w-fit"
                 >

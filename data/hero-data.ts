@@ -25,14 +25,14 @@ export const THESIS_CONTENT = {
     label: "Explore Entrance Exams",
     target: "exams",
     href:
-      "https://learn.crackora.com/learn/NIMCET-2026-FREE-Mock-Test-with-Detailed-Solutions",
+      "#examsSection",
   },
 
     secondaryCta: {
     label: "Explore Career Paths",
     target: "career",
     href:
-      "/courses",
+      "#whyMCA",
   },
   
 };

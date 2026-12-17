@@ -106,7 +106,10 @@ export default function Home() {
     <>
       {/* ✅ Above-the-fold → keep normal */}
       <HeroBanner />
-      <ExploreExamsSection/>
+      <div id="exams">
+
+      <ExploreExamsSection />
+      </div>
       <TopPackages/>
       {/* ✅ Below-the-fold → dynamically loaded */}
       <WhyCrackora />
