@@ -1,359 +1,280 @@
+
 "use client";
-import { h2, p } from "@/data/tailwind-utils";
+
 import { STARS } from "@/lib/util";
 import Link from "next/link";
-import { useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import "swiper/css";
+
 import {
-  BiCheckCircle,
   BiEditAlt,
   BiBuildings,
-  BiBookOpen,
   BiCodeAlt,
   BiBriefcase,
-  BiChevronLeft,
-  BiChevronRight,
+  BiRightArrowAlt,
+  BiTargetLock,
+  BiBrain,
+  BiRocket,
 } from "react-icons/bi";
 
-const stats = [
-  { num: "₹4 – 10L", label: "Starting salary after MCA" },
-  { num: "1,285", label: "NIT seats via NIMCET" },
-  { num: "2 yrs", label: "To become job-ready" },
-];
-
-const steps = [
+const pillars = [
   {
-    label: "Check Eligibility",
-    sub: "BCA · BSc · BCom with Maths",
-    badge: "Start",
-    icon: BiCheckCircle,
-    about:
-      "MCA eligibility criteria require a bachelor's degree with Mathematics as a subject, either at the 10+2 level or during graduation, depending on the university. Most colleges accept BCA, BSc (Computer Science, IT, or Maths), and BCom with Maths graduates, making it one of the most accessible postgraduate routes into tech.",
-    details: [
-      "BCA, BSc (CS/IT/Maths), or BCom with Maths qualifies at most colleges",
-      "Minimum 50–60% aggregate, relaxed for reserved categories",
-      "Final-year students can usually apply provisionally",
-    ],
+    number: "01",
+    title: "Get Into MCA",
+    description: "Entrance exams, eligibility & admissions",
+    icon: BiTargetLock,
   },
   {
-    label: "Prepare for Entrance",
-    sub: "NIMCET · MAH CET · CUET PG",
-    badge: "Exams",
-    icon: BiEditAlt,
-    about:
-      "MCA entrance exams like NIMCET, MAH MCA CET, and CUET PG are the gateway to top colleges, and each tests a similar mix of Mathematics, Logical Reasoning, and Computer Fundamentals. Scoring well here matters more than almost any other single factor, since it directly decides which NIT or university you can get into.",
-    details: [
-      "NIMCET → all 7 NITs offering MCA (1,285 seats)",
-      "MAH MCA CET → Maharashtra state colleges",
-      "CUET PG → central & many private universities",
-    ],
+    number: "02",
+    title: "Grow During MCA",
+    description: "Knowledge, projects & industry skills",
+    icon: BiBrain,
   },
   {
-    label: "Choose MCA College",
-    sub: "NIT · State · Private",
-    badge: "Admission",
-    icon: BiBuildings,
-    about:
-      "Choosing the best MCA college in India shapes placements more than almost anything else in this journey. Weigh NIRF ranking, fee structure, and location against each college's actual placement record — a lower-ranked college with strong industry tie-ups can outperform a bigger name on paper.",
-    details: [
-      "NITs — best ROI, lowest fees, strongest brand value",
-      "State universities — solid, affordable, regional reach",
-      "Private colleges — check NAAC/NBA accreditation and placement %",
-    ],
-  },
-  {
-    label: "Complete MCA (2 years)",
-    sub: "Subjects · Projects · Internships",
-    badge: "Study",
-    icon: BiBookOpen,
-    about:
-      "The 2-year MCA syllabus, spread across 4 semesters, builds core computer science fundamentals — Data Structures, DBMS, Operating Systems, and Networks — while leaving room to specialize through electives and hands-on projects. This is where most of the technical foundation for a software career actually gets built.",
-    details: [
-      "Core: DSA, DBMS, OS, Networks, Software Engineering",
-      "Semester-wise mini projects + a final capstone project",
-      "Internship in the final semester at most colleges",
-    ],
-  },
-  {
-    label: "Build Tech Skills",
-    sub: "Full Stack · AI · Cloud · Data",
-    badge: "Skills",
-    icon: BiCodeAlt,
-    about:
-      "Coursework alone rarely gets an MCA graduate hired — pairing it with a focused skill track in Full Stack Development, Data Science/AI, or Cloud/DevOps is what makes a resume stand out to recruiters. Employers increasingly screen for real, shippable projects over degree credentials alone.",
-    details: [
-      "Pick one lane: Full Stack, Data/AI, or Cloud/DevOps",
-      "Ship 2–3 real projects, not just tutorials",
-      "Contribute to open source or freelance for proof of work",
-    ],
-  },
-  {
-    label: "Get Your First Job",
-    sub: "Software · Data · IT",
-    badge: "Career",
-    icon: BiBriefcase,
-    about:
-      "MCA graduates in India move into software development, data analysis, and IT services roles, with many landing their first job through campus placements or referrals during the final semester. Starting salaries typically range from ₹4–10L depending on college pedigree, specialization, and project portfolio.",
-    details: [
-      "Campus placements start in the final semester",
-      "Common roles: SDE, Data Analyst, QA, Support Engineer",
-      "Typical starting range: ₹4–10L depending on college & skills",
-    ],
+    number: "03",
+    title: "Build Your Career",
+    description: "Career paths, placements & job readiness",
+    icon: BiRocket,
   },
 ];
 
 export function McaJourneySection() {
-  // Desktop: which step is selected. Just one useState, no timers/effects.
-  const [active, setActive] = useState(0);
-  const step = steps[active];
-  const ActiveIcon = step.icon;
-
-  // Mobile Swiper custom navigation — must be React *state* (not a plain ref) so
-  // Swiper re-renders with real DOM nodes once the buttons mount. This is the
-  // pattern Swiper's own docs recommend for custom nav; using useRef here is
-  // exactly what caused the duplicate default arrows and the broken nav before.
-  const [navPrevEl, setNavPrevEl] = useState<HTMLButtonElement | null>(null);
-  const [navNextEl, setNavNextEl] = useState<HTMLButtonElement | null>(null);
-
   return (
-    <section className="relative w-full overflow-hidden isolate py-16 lg:py-24 lg:px-0 px-5 scroll-mt-24" id="whyMCA">
-      {/* ── background ── */}
+    <section
+      id="whyMCA"
+      aria-labelledby="why-mca-heading"
+      className="relative isolate w-full overflow-hidden px-5 py-16 scroll-mt-24 lg:px-0 lg:py-24"
+    >
+      {/* BACKGROUND */}
+
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[#020617]" />
+
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(8,51,80,1),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(20,83,45,0.22),transparent_4600%)]" />
+
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_75%,rgba(20,83,45,0.22),transparent_460%)]" />
+
         <div className="absolute inset-0 bg-black/30" />
       </div>
 
-      {/* ── Stars ── */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        {STARS.map((s) => (
+      {/* STARS */}
+
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        {STARS.map((star) => (
           <span
-            key={s.id}
-            className={`absolute rounded-full ${s.amber ? "bg-amber-300" : "bg-white"}`}
-            style={{ top: s.top, left: s.left, width: s.w, height: s.w, opacity: s.opacity }}
+            key={star.id}
+            className={`absolute rounded-full ${
+              star.amber ? "bg-amber-300" : "bg-white"
+            }`}
+            style={{
+              top: star.top,
+              left: star.left,
+              width: star.w,
+              height: star.w,
+              opacity: star.opacity,
+            }}
           />
         ))}
       </div>
 
-      {/* ── content ── */}
-      <div className="relative z-20 lg:max-w-7xl sm:max-w-3xl mx-auto px-4 sm:px-0">
-        {/* header row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 lg:mb-14">
+      <div className="relative z-10 mx-auto max-w-7xl lg:px-0 px-5">
+
+        {/* INTRO + VISUAL */}
+
+        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-4">
+
+          {/* CONTENT */}
+
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <p className="text-md text-amber-600 font-sans tracking-wider">The MCA journey</p>
-            </div>
-            <h2 className={`${h2.default} ${h2.sm} ${h2.lg} font-serif text-cyan-100 leading-tight tracking-tight mb-3`}>
-              From Eligibility to your <span className="text-amber-500">First Tech Job</span>
-            </h2>
-            <p className={`${p.default} ${p.sm} ${p.lg} text-white/60 leading-relaxed font-sans max-w-xl`}>
-              Many students choose MCA after graduation but are unsure about
-              exams, colleges, duration, and career options. Explore any stage
-              below for the full picture.
-            </p>
-          </div>
-        </div>
+            <div className="mb-5 inline-flex items-center gap-2.5">
+              <span className="h-[2px] w-7 rounded-full bg-amber-500" />
 
-        {/* fact strip */}
-        <div className="flex flex-wrap items-stretch gap-x-8 gap-y-4 mb-10 lg:mb-16 border-t border-b border-white/10 py-5 bg-amber-50/95 px-4 rounded shadow">
-          {stats.map((s, i) => (
-            <div
-              key={s.num}
-              className={`flex items-baseline gap-2.5 pr-8 ${i < stats.length - 1 ? "sm:border-r sm:border-white/10" : ""}`}
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400 sm:text-xs">
+                Beyond The Degree
+              </span>
+            </div>
+
+            <h2
+              id="why-mca-heading"
+              className="max-w-2xl font-serif text-[32px] font-bold leading-[1.12] tracking-tight text-cyan-50 sm:text-4xl lg:text-[48px]"
             >
-              <span className="font-serif text-xl lg:text-2xl text-amber-800">{s.num}</span>
-              <span className="text-xs sm:text-[14px] text-cyan-950 font-sans tracking-wider">{s.label}</span>
-            </div>
-          ))}
-        </div>
+              Is MCA Worth It in the{" "}
+              <span className="text-amber-400">AI Era?</span>
+            </h2>
 
-        {/* ── DESKTOP: step list + detail panel side by side ── */}
-        <div className="hidden lg:grid grid-cols-12 gap-6 items-start">
-          {/* left: compact step list */}
-          <ol className="lg:col-span-4 relative grid grid-cols-1 gap-2">
-            {steps.map((s, i) => {
-              const isActive = active === i;
-              const Icon = s.icon;
-              return (
-                <li key={s.label}>
-                  <button
-                    type="button"
-                    onClick={() => setActive(i)}
-                    aria-current={isActive}
-                    className={`w-full flex items-center gap-3 rounded-xl border pl-3.5 pr-4 py-3.5 text-left cursor-pointer transition-all duration-200 ${
-                      isActive
-                        ? "bg-[#f7f4ec] border-[#b08a4e]/50 shadow-[0_6px_20px_rgba(0,0,0,0.25)] translate-x-1"
-                        : "bg-white/[0.04] border-white/10 hover:bg-white/[0.08] hover:border-white/20"
-                    }`}
-                  >
-                    <span
-                      className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center border transition-colors duration-200 ${
-                        isActive
-                          ? "bg-amber-500 border-amber-500 text-[#0b1220]"
-                          : "bg-[#0b1220] border-white/15 text-amber-200"
-                      }`}
-                    >
-                      <Icon className="w-[18px] h-[18px]" />
-                    </span>
-                    <span className="min-w-0">
-                      <span
-                        className={`block text-sm font-semibold font-sans leading-tight truncate ${
-                          isActive ? "text-cyan-900" : "text-green-50"
-                        }`}
-                      >
-                        {s.label}
-                      </span>
-                      <span
-                        className={`block text-xs font-sans truncate mt-0.5 ${
-                          isActive ? "text-amber-700/80" : "text-cyan-50/45"
-                        }`}
-                      >
-                        {s.sub}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+              An MCA is more than a postgraduate degree. Your choices
+              matter — from preparing for entrance exams and selecting
+              the right college to developing relevant tech skills and
+              preparing for the evolving IT industry.
+            </p>
 
-          {/* right: detail panel */}
-          <div className="lg:col-span-8">
-            <div className="relative overflow-hidden rounded-2xl border border-black/5 bg-[#f7f4ec] p-8 lg:p-10">
-              <span aria-hidden="true" className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-amber-400 to-cyan-800" />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-4 -right-2 font-serif text-[9rem] leading-none text-black/[0.04] select-none"
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link
+                href="/mca-journey"
+                className="group inline-flex items-center gap-2 rounded-lg bg-amber-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-900/20 transition-all duration-300 hover:bg-amber-500"
               >
-                {String(active + 1).padStart(2, "0")}
+                Explore MCA Guide
+
+                <BiRightArrowAlt className="text-xl transition-transform group-hover:translate-x-1" />
+              </Link>
+
+              <span className="text-xs text-white/40">
+                From entrance to employment
+              </span>
+            </div>
+          </div>
+
+          {/* MCA ORBIT VISUAL */}
+
+          <div
+            className="relative flex min-h-[290px] items-center justify-center overflow-hidden sm:min-h-[340px] lg:min-h-[380px]"
+            aria-label="MCA journey connecting entrance exams, colleges, skills and careers"
+          >
+            {/* AMBIENT GLOW */}
+
+            <div className="absolute h-52 w-52 rounded-full bg-cyan-500/10 blur-[65px] sm:h-64 sm:w-64" />
+
+            {/* ORBIT RINGS */}
+
+            <div className="absolute h-[245px] w-[245px] rotate-[-25deg] rounded-full border border-cyan-200/10 sm:h-[300px] sm:w-[300px]" />
+
+            <div className="absolute h-[190px] w-[190px] rotate-[35deg] rounded-full border border-dashed border-amber-300/20 sm:h-[240px] sm:w-[240px]" />
+
+            <div className="absolute h-[125px] w-[285px] rotate-[-28deg] rounded-[50%] border border-cyan-300/15 sm:h-[155px] sm:w-[360px]" />
+
+            {/* CENTRAL MCA OBJECT */}
+
+            <div className="animate-[float_5s_ease-in-out_infinite] relative z-10 flex h-32 w-32 flex-col items-center justify-center rounded-[32px] border border-white/15 bg-gradient-to-br from-[#164b63] via-[#082b40] to-[#020617] shadow-[0_25px_70px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.2)] [transform:perspective(800px)_rotateX(12deg)_rotateY(-12deg)] sm:h-40 sm:w-40">
+
+              <div className="absolute inset-2 rounded-[25px] border border-white/[0.06]" />
+
+              <span className="text-[11px] font-bold tracking-[0.3em] text-amber-400">
+                YOUR FUTURE
               </span>
 
-              <div className="relative flex items-center gap-4 mb-6">
-                <span className="shrink-0 w-14 h-14 rounded-2xl bg-amber-600/10 border border-amber-600/25 flex items-center justify-center text-amber-700">
-                  <ActiveIcon className="w-7 h-7" />
-                </span>
-                <div>
-                  <span className="inline-block text-[11px] tracking-wider font-sans font-semibold text-amber-700 bg-amber-600/10 px-2 py-0.5 rounded-full mb-1.5">
-                    {step.badge.toUpperCase()}
-                  </span>
-                  <p className="font-serif text-2xl text-[#0f2b36] leading-snug">{step.label}</p>
-                  <p className="text-sm text-[#164e61]/70 font-sans">{step.sub}</p>
-                </div>
+              <span className="mt-1 font-serif text-5xl font-bold tracking-tight text-white sm:text-6xl">
+                MCA
+              </span>
+
+              <span className="mt-2 text-[9px] uppercase tracking-[0.22em] text-cyan-100/60 sm:text-[10px]">
+                Think Beyond
+              </span>
+
+              <div className="absolute -bottom-3 h-3 w-20 rounded-full bg-black/50 blur-md" />
+            </div>
+
+            {/* ENTRANCE */}
+
+            <div className="animate-[float_5s_ease-in-out_infinite] absolute left-[5%] top-[12%] z-20 flex items-center gap-2 rounded-xl border border-amber-200/20 bg-[#102d40]/90 px-3 py-2 shadow-xl backdrop-blur-xl sm:left-[8%]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400">
+                <BiEditAlt size={19} />
+              </span>
+
+              <div>
+                <p className="text-xs font-bold text-white">Entrance</p>
+                <p className="text-[9px] text-white/45">NIMCET · CET</p>
               </div>
+            </div>
 
-              <p className="relative text-sm lg:text-[15px] text-black/65 leading-relaxed font-sans mb-6 max-w-2xl">
-                {step.about}
-              </p>
+            {/* COLLEGE */}
 
-              <ul className="relative grid sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-black/8 pt-5">
-                {step.details.map((d, idx) => (
-                  <li key={idx} className="flex gap-3 text-sm text-black/60 font-sans leading-snug">
-                    <span className="mt-2 w-1 h-1 rounded-full bg-[#b08a4e] shrink-0" />
-                    {d}
-                  </li>
-                ))}
-              </ul>
+            <div className="animate-[float_6s_ease-in-out_infinite] absolute right-[1%] top-[17%] z-20 flex items-center gap-2 rounded-xl border border-cyan-200/20 bg-[#102d40]/90 px-3 py-2 shadow-xl backdrop-blur-xl sm:right-[4%]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300">
+                <BiBuildings size={19} />
+              </span>
 
-              <div className="relative flex items-center gap-1.5 mt-7 pt-5 border-t border-black/8">
-                {steps.map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={`Go to step ${i + 1}`}
-                    onClick={() => setActive(i)}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      i === active ? "w-6 bg-amber-600" : "w-1.5 bg-black/15 hover:bg-black/25"
-                    }`}
-                  />
-                ))}
+              <div>
+                <p className="text-xs font-bold text-white">College</p>
+                <p className="text-[9px] text-white/45">Find your fit</p>
+              </div>
+            </div>
+
+            {/* SKILLS */}
+
+            <div className="animate-[float_5.5s_ease-in-out_infinite] absolute bottom-[14%] left-[1%] z-20 flex items-center gap-2 rounded-xl border border-cyan-200/20 bg-[#102d40]/90 px-3 py-2 shadow-xl backdrop-blur-xl sm:left-[5%]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300">
+                <BiCodeAlt size={19} />
+              </span>
+
+              <div>
+                <p className="text-xs font-bold text-white">Skills</p>
+                <p className="text-[9px] text-white/45">AI · Tech · Data</p>
+              </div>
+            </div>
+
+            {/* CAREER */}
+
+            <div className="animate-[float_6.5s_ease-in-out_infinite] absolute bottom-[13%] right-[1%] z-20 flex items-center gap-2 rounded-xl border border-amber-200/20 bg-[#102d40]/90 px-3 py-2 shadow-xl backdrop-blur-xl sm:right-[4%]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-400">
+                <BiBriefcase size={19} />
+              </span>
+
+              <div>
+                <p className="text-xs font-bold text-white">Career</p>
+                <p className="text-[9px] text-white/45">Your next step</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ── MOBILE: one card at a time, Swiper carousel ── */}
-        <div className="lg:hidden relative ">
-          <Swiper
-            modules={[Navigation]}
-            slidesPerView={1}
-            spaceBetween={16}
-            navigation={{ prevEl: navPrevEl, nextEl: navNextEl }}
-          >
-            {steps.map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <SwiperSlide key={s.label}>
-                  <div className="relative overflow-hidden rounded-2xl border border-black/5 bg-[#f7f4ec] shadow-xl p-6 sm:p-8">
-                    <span aria-hidden="true" className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-amber-400 to-cyan-800" />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-3 -right-2 font-serif text-[6.5rem] leading-none text-black/[0.04] select-none"
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+        {/* THREE PILLARS */}
 
-                    <div className="relative flex items-center gap-3.5 mb-5">
-                      <span className="shrink-0 w-12 h-12 rounded-xl bg-amber-600/10 border border-amber-600/25 flex items-center justify-center text-amber-700">
-                        <Icon className="w-6 h-6" />
-                      </span>
-                      <div>
-                        <span className="inline-block text-[10px] tracking-wider font-sans font-semibold text-amber-700 bg-amber-600/10 px-2 py-0.5 rounded-full mb-1">
-                          {s.badge.toUpperCase()}
-                        </span>
-                        <p className="font-serif text-lg text-[#0f2b36] leading-snug">{s.label}</p>
-                        <p className="text-xs text-[#164e61]/70 font-sans">{s.sub}</p>
-                      </div>
-                    </div>
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:mt-12">
 
-                    <p className="relative text-sm text-black/65 leading-relaxed font-sans mb-6">
-                      {s.about}
-                    </p>
+          {pillars.map((item) => {
+            const Icon = item.icon;
 
-                    <ul className="relative space-y-3 border-t border-black/8 pt-5">
-                      {s.details.map((d, idx) => (
-                        <li key={idx} className="flex gap-3 text-sm text-black/60 font-sans leading-snug">
-                          <span className="mt-2 w-1 h-1 rounded-full bg-[#b08a4e] shrink-0" />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
+            return (
+              <div
+                key={item.number}
+                className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-white/[0.045] p-4 backdrop-blur-md transition-all duration-300 hover:border-amber-400/30 hover:bg-white/[0.08] sm:p-5"
+              >
+                <span className="absolute -bottom-7 -right-3 font-serif text-7xl font-bold text-white/[0.025]">
+                  {item.number}
+                </span>
 
-          {/* prev/next — circular, half overlapping the card edge, cyan-900 with white icon */}
-          <button
-            ref={setNavPrevEl}
-            type="button"
-            aria-label="Previous step"
-            className="absolute top-1/2 left-0 z-10 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-cyan-900 text-white flex items-center justify-center shadow-lg cursor-pointer disabled:opacity-30"
-          >
-            <BiChevronLeft className="w-6 h-6" />
-          </button>
-          <button
-            ref={setNavNextEl}
-            type="button"
-            aria-label="Next step"
-            className="absolute top-1/2 right-0 z-10 -translate-y-1/2 translate-x-1/2 w-11 h-11 rounded-full bg-cyan-900 text-white flex items-center justify-center shadow-lg cursor-pointer disabled:opacity-30"
-          >
-            <BiChevronRight className="w-6 h-6" />
-          </button>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-500/10 text-amber-400 transition-all duration-300 group-hover:bg-amber-500 group-hover:text-white">
+                  <Icon size={23} />
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-cyan-50 sm:text-base">
+                    {item.title}
+                  </p>
+
+                  <p className="mt-1 text-xs leading-relaxed text-white/45">
+                    {item.description}
+                  </p>
+                </div>
+
+                <BiRightArrowAlt className="ml-auto shrink-0 text-xl text-white/30 transition-colors group-hover:text-amber-400" />
+              </div>
+            );
+          })}
         </div>
 
-        {/* CTA */}
-        <div className="mt-10 lg:mt-14 flex justify-center">
+        {/* BOTTOM MESSAGE */}
+
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm font-semibold text-white">
+              Your MCA journey starts with clarity.
+            </p>
+
+            <p className="mt-1 text-xs leading-relaxed text-white/45">
+              Make informed decisions about your degree, college and career.
+            </p>
+          </div>
+
           <Link
             href="/mca-journey"
-            className="group inline-flex items-center gap-2.5 border border-[#b08a4e]/50 hover:border-[#b08a4e] bg-amber-600 rounded shadow
-            text-white hover:text-white px-7 py-3 text-sm lg:text-base font-sans font-medium tracking-wide transition-colors duration-300"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-amber-400 transition-colors hover:text-amber-300"
           >
-            Explore the MCA guide
-            <BiChevronRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+            Discover Your MCA Roadmap
+
+            <BiRightArrowAlt className="text-xl transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </div>

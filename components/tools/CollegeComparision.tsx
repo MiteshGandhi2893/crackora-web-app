@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
@@ -259,7 +260,9 @@ function CollegeCard({
 
   return (
     <div
-      onClick={() => onToggleCompare(globalIndex)}
+      onClick={() => {
+        if (canSelect) onToggleCompare(globalIndex);
+      }}
       className={`rounded-2xl border p-3.5 transition-all hover:scale-105 shadow cursor-pointer ${
         isSelected
           ? "border-blue-400 ring-1 ring-blue-400/40 shadow-sm bg-white"
@@ -690,9 +693,15 @@ function ComparePanel({ ca, cb, cat, year, onClose }: ComparePanelProps) {
   );
 }
 
+interface CollegeCompareToolProps {
+  preview?: boolean;
+}
+
 // ─── Main Component ──────────────────────────────────────────────────────────────
 
-export function CollegeCompareTool() {
+export function CollegeCompareTool({
+  preview = false,
+}: CollegeCompareToolProps) {
   const { user, openAuth, setPostAuthAction } = useAuth();
   const isLoggedIn = !!user;
 
@@ -757,14 +766,17 @@ export function CollegeCompareTool() {
     });
     return applySorting(list, sortKey, selectedCat, selectedYear);
   }, [allColleges, activeFilter, searchQ, sortKey, selectedCat, selectedYear]);
+  const visibleCards = preview
+    ? displayList.slice(0, 4)
+    : isLoggedIn
+      ? displayList
+      : displayList.slice(0, FREE_LIMIT);
 
-  const visibleCards = isLoggedIn
-    ? displayList
-    : displayList.slice(0, FREE_LIMIT);
   const lockedCount = isLoggedIn
     ? 0
     : Math.max(0, displayList.length - FREE_LIMIT);
-  const showGate = !isLoggedIn && lockedCount > 0;
+
+  const showGate = !preview && !isLoggedIn && lockedCount > 0;
 
   const FILTERS: { key: FilterKey; label: string }[] = [
     { key: "all", label: "All" },
@@ -776,7 +788,7 @@ export function CollegeCompareTool() {
   ];
 
   // ── Compare view ─────────────────────────────────────────────────────────────
-  if (compareView && compareSet.length === 2) {
+if (!preview && compareView && compareSet.length === 2) {
     const ca = allColleges[compareSet[0]];
     const cb = allColleges[compareSet[1]];
     return (
@@ -952,7 +964,11 @@ export function CollegeCompareTool() {
       {/* ── Card grid ── */}
       {!loading && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+<div
+  className={`grid grid-cols-1 sm:grid-cols-2 ${
+    preview ? "gap-3 mt-1" : "gap-3 mt-1"
+  }`}
+>
             {visibleCards.map((college) => {
               const globalIdx = allColleges.indexOf(college);
               return (
@@ -962,7 +978,8 @@ export function CollegeCompareTool() {
                   globalIndex={globalIdx}
                   isSelected={compareSet.includes(globalIdx)}
                   canSelect={
-                    compareSet.includes(globalIdx) || compareSet.length < 2
+                    !preview &&
+                    (compareSet.includes(globalIdx) || compareSet.length < 2)
                   }
                   cat={selectedCat}
                   year={selectedYear}
@@ -1014,7 +1031,7 @@ export function CollegeCompareTool() {
       )}
 
       {/* ── Sticky compare bar ── */}
-      {compareSet.length > 0 && (
+     {!preview && compareSet.length > 0 && (
         <div className="sticky bottom-0 bg-white border-t border-gray-200 rounded-b-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-4px_16px_-4px_rgba(0,0,0,0.08)] z-20">
           <div className="text-[12px] text-gray-500">
             <span className="font-semibold text-gray-800">

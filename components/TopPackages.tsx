@@ -13,6 +13,7 @@ import {
 } from "@/interfaces/CoursePackage.interface";
 import { packageService } from "@/services/courses.service";
 import { BiBook, BiBookOpen, BiBroadcast, BiTask } from "react-icons/bi";
+import { FiBookOpen } from "react-icons/fi";
 
 const CATEGORY_META: Record<
   PackageCategory,
@@ -27,7 +28,7 @@ const CATEGORY_META: Record<
     glow: string; // rgba used for the ambient background blob
   }
 > = {
-    mock_test: {
+  mock_test: {
     label: "Mock Test Series",
     icon: BiTask,
     accent: "bg-teal-600",
@@ -37,7 +38,7 @@ const CATEGORY_META: Record<
     text: "text-teal-700",
     glow: "rgba(13,148,136,0.20)",
   },
-   ebook: {
+  ebook: {
     label: "Ebook",
     icon: BiBook,
     accent: "bg-amber-600",
@@ -67,8 +68,6 @@ const CATEGORY_META: Record<
     text: "text-indigo-700",
     glow: "rgba(79,70,229,0.20)",
   },
-
- 
 };
 
 const CATEGORY_ORDER: PackageCategory[] = [
@@ -108,23 +107,23 @@ function ComingSoon() {
 export function TopPackages() {
   const [topPackages, setTopPackages] = useState<MenuPackage[]>([]);
   const [activeCategory, setActiveCategory] =
-    useState<PackageCategory>("mock_test")
+    useState<PackageCategory>("mock_test");
   const [activeEntrance, setActiveEntrance] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
- useEffect(() => {
-  packageService
-    .getActiveTopPackages()
-    .then((packages) => {
-      setTopPackages(packages);
+  useEffect(() => {
+    packageService
+      .getActiveTopPackages()
+      .then((packages) => {
+        setTopPackages(packages);
 
-      if (packages.length > 0) {
-        setActiveEntrance(packages[0].entrance_id);
-      }
-    })
-    .catch(console.error)
-    .finally(() => setLoading(false));
-}, []);
+        if (packages.length > 0) {
+          setActiveEntrance(packages[0].entrance_id);
+        }
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
   const entrances = useMemo<Entrance[]>(() => {
     const map = new Map<string, Entrance>();
@@ -160,34 +159,37 @@ export function TopPackages() {
       {/* Ambient background: OMR-sheet dot grid + category-reactive glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage: "radial-gradient(#05101f 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-            maskImage:
-              "radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 90%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 90%)",
-          }}
-        />
-        <div
           className="tp-blob absolute -top-32 -left-24 w-95 h-95 sm:w-130 sm:h-130 rounded-full blur-[130px] sm:blur-[150px] opacity-70 transition-colors duration-700 ease-out"
           style={{ backgroundColor: activeMeta.glow }}
         />
         <div className="tp-blob-2 absolute -bottom-40 -right-24 w-[320px] h-80 sm:w-115 sm:h-115 rounded-full blur-[130px] sm:blur-[150px] opacity-70 bg-amber-500/15" />{" "}
       </div>
-      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto ">
+      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto lg:px-0">
+        {/* Header */}
+
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10 lg:mb-12 gap-4">
           <div className="flex flex-col gap-3">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-amber-600 font-sans">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
-              Prepare Smarter
-            </span>
-            <h2 className="font-serif text-3xl lg:text-4xl xl:text-5xl text-cyan-900 leading-tight tracking-tight">
+            {/* Eyebrow */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E17100]/25 bg-[#E17100]/10 px-3.5 py-2 mb-5">
+              <FiBookOpen size={15} className="text-[#E17100]" />
+              <span className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.13em] text-[#053345] uppercase">
+                Prepare Smarter
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h2
+              id="why-crackora-heading"
+              className="
+        text-[30px] sm:text-4xl lg:text-[42px]
+        font-bold tracking-[-0.035em]
+        leading-[1.15]
+        text-[#053345]
+      "
+            >
               Popular MCA <span className="text-amber-600">Packages</span>
             </h2>
-            <div className="h-[2px] w-12 bg-amber-500 rounded-full" />
           </div>
         </div>
 
@@ -272,19 +274,31 @@ export function TopPackages() {
                         prevEl: ".tp-prev",
                         nextEl: ".tp-next",
                       }}
-                      pagination={{ clickable: true, el: ".tp-pag" }}
+                      pagination={{
+                        clickable: true,
+                        el: ".tp-pag",
+                      }}
                       spaceBetween={16}
-                      slidesPerView={1.15}
+                      slidesPerView={1}
+                      centeredSlides={false}
                       breakpoints={{
-                        480: { slidesPerView: 1.4, spaceBetween: 16 },
-                        640: { slidesPerView: 2.1, spaceBetween: 20 },
-                        1024: { slidesPerView: 2.6, spaceBetween: 20 },
-                        1280: { slidesPerView: 3, spaceBetween: 24 },
+                        640: {
+                          slidesPerView: 1,
+                          spaceBetween: 20,
+                        },
+                        1024: {
+                          slidesPerView: 2.6,
+                          spaceBetween: 20,
+                        },
+                        1280: {
+                          slidesPerView: 3,
+                          spaceBetween: 24,
+                        },
                       }}
                       className="!pb-1 [&_.swiper-wrapper]:items-stretch"
                     >
                       {activePackages.map((pkg) => (
-                        <SwiperSlide key={pkg.id} className="!h-130 !w-95">
+                        <SwiperSlide key={pkg.id} className="!h-130">
                           <CoursePackageCard topPackage={pkg} />
                         </SwiperSlide>
                       ))}

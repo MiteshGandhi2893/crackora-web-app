@@ -1,22 +1,68 @@
+
 "use client";
 
-import { h2, p } from "@/data/tailwind-utils";
+import { h2 } from "@/data/tailwind-utils";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  BiBuildings,
+  BiGitCompare,
+  BiBarChartAlt2,
+  BiLineChart,
+  BiCalendarCheck,
+  BiWallet,
+  BiRightArrow,
+  BiTargetLock,
+  BiCalculator,
+  BiBookOpen,
+} from "react-icons/bi";
 
 const tools = [
-  { icon: "🎓", name: "College Predictor" },
-  { icon: "📊", name: "Rank Predictor" },
-  { icon: "📅", name: "Study Planner" },
-  { icon: "📉", name: "Cutoff Analyser" },
-  { icon: "💰", name: "Salary Calculator" },
-  { icon: "🔍", name: "Eligibility Checker" },
+  {
+    icon: BiBuildings,
+    name: "College Predictor",
+    description: "Discover colleges based on your expected rank.",
+    color: "bg-amber-50 text-amber-700",
+    featured: true,
+  },
+  {
+    icon: BiGitCompare,
+    name: "College Comparison",
+    description: "Compare colleges and make informed choices.",
+    color: "bg-cyan-50 text-cyan-800",
+    featured: true,
+  },
+  {
+    icon: BiBarChartAlt2,
+    name: "Rank Predictor",
+    description: "Estimate your entrance exam rank.",
+    color: "bg-blue-50 text-blue-700",
+  },
+  {
+    icon: BiLineChart,
+    name: "Cutoff Analyser",
+    description: "Explore previous years' admission cutoffs.",
+    color: "bg-purple-50 text-purple-700",
+  },
+  {
+    icon: BiCalendarCheck,
+    name: "Study Planner",
+    description: "Create a structured preparation schedule.",
+    color: "bg-emerald-50 text-emerald-700",
+  },
+  {
+    icon: BiWallet,
+    name: "Salary Calculator",
+    description: "Explore potential career earnings.",
+    color: "bg-orange-50 text-orange-700",
+  },
 ];
 
 export function ToolsSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#f8f7f4] py-14 sm:py-18 lg:py-24 lg:px-0 px-5">
-      {/* noise texture */}
+    <section className="relative w-full overflow-hidden bg-[#f8f7f4] py-14 sm:py-18 lg:py-20 px-5">
+
+      {/* Existing noise texture */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
@@ -25,7 +71,8 @@ export function ToolsSection() {
           backgroundSize: "200px 200px",
         }}
       />
-      {/* grid */}
+
+      {/* Existing grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
@@ -35,63 +82,170 @@ export function ToolsSection() {
         }}
       />
 
-      <div className="relative z-10 lg:max-w-7xl sm:max-w-3xl mx-auto px-4 sm:px-0">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 xl:gap-20 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl lg:px-0 px-5">
 
-          {/* LEFT */}
-          <div className="lg:w-3/5 flex flex-col gap-5 sm:gap-6">
-            <div className="flex flex-col gap-2.5">
-              <h2 className={`font-serif ${h2.lg} ${h2.sm} ${h2.default} text-cyan-900 leading-tight`}>
-                Free MCA Entrance{" "}
-                <span className="text-amber-600">
-                  Predictor & Preparation Tools
-                </span>
-              </h2>
-              <div className="h-0.5 w-24 bg-amber-500 rounded-full" />
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+
+          {/* LEFT CONTENT */}
+          <div className="flex flex-col">
+
+            <div className="flex items-center gap-2 mb-4">
+              <span className="h-2 w-2 rounded-full bg-amber-500" />
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-cyan-900">
+                Crackora Free Tools
+              </span>
             </div>
 
-            <p className={`text-[#05101f]/70 lg:${p.default} text-[15.5px] leading-[1.75] max-w-lg font-roboto text-lg`}>
-              Use Crackora`s free tools for NIMCET, MAH MCA CET, TANCET, IPU
-              CET, WB JECA and CUET PG. Predict colleges, estimate rank, analyse
-              cutoffs, plan your study schedule, check eligibility, and
-              calculate salary — all in one place.
+             <h2
+              id="college-finder-heading"
+              className="text-[30px] sm:text-4xl lg:text-[43px] leading-[1.12] font-extrabold tracking-tight text-[#053345]"
+            >
+              Make Your Next MCA{" "}
+              <span className="text-amber-600">
+                Decision Smarter.
+              </span>
+            </h2>
+
+            <p className="mt-4 max-w-xl text-[14px] sm:text-[15px] leading-7 text-slate-600 font-roboto">
+              From entrance preparation to college selection and career
+              planning, explore free tools designed to guide your MCA journey.
             </p>
 
-            {/* tool list */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              {tools.map((t) => (
-                <div
-                  key={t.name}
-                  className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2"
-                >
-                  <span className="text-sm">{t.icon}</span>
-                  <span className="text-gray-700 text-[0.8rem] sm:text-[0.825rem]">{t.name}</span>
-                </div>
-              ))}
+            {/* TOOLS GRID */}
+            <div className="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+              {tools.map((tool) => {
+                const Icon = tool.icon;
+
+                return (
+                  <div
+                    key={tool.name}
+                    className={`group relative rounded-xl border p-3.5 sm:p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
+                      tool.featured
+                        ? "bg-white border-amber-200/80"
+                        : "bg-white/75 border-gray-200/80"
+                    }`}
+                  >
+                    <div
+                      className={`mb-3 flex h-9 w-9 items-center justify-center rounded-lg text-xl ${tool.color}`}
+                    >
+                      <Icon />
+                    </div>
+
+                    <h3 className="text-[12px] sm:text-sm font-semibold text-cyan-950 leading-snug">
+                      {tool.name}
+                    </h3>
+
+                    <p className="mt-1.5 text-[11px] sm:text-xs leading-relaxed text-slate-500">
+                      {tool.description}
+                    </p>
+
+                    {tool.featured && (
+                      <span className="absolute right-3 top-3 h-1.5 w-1.5 rounded-full bg-amber-500" />
+                    )}
+                  </div>
+                );
+              })}
+
             </div>
 
-            <div>
+            {/* CTA */}
+            <div className="mt-6">
               <Link
                 href="/tools/college"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 text-white font-semibold text-sm lg:text-md lg:text-lg hover:bg-amber-700 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-amber-700 hover:gap-3"
               >
-                Open All Tools →
+                Explore All Tools
+                <BiRightArrow className="text-lg" />
               </Link>
+
+              <span className="ml-3 text-xs text-slate-500">
+                Free to use · No sign-up required
+              </span>
             </div>
+
           </div>
 
-          {/* RIGHT */}
-          <div className="lg:w-2/5 w-full flex items-center justify-center">
-            <div className="relative w-56 h-56 sm:w-80 sm:h-72 lg:w-[340px] lg:h-[300px]">
-              <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(217,119,6,0.08),transparent_70%)]" />
-              <Image
-                src="/tools.svg"
-                alt="MCA entrance preparation tools illustration"
-                fill
-                className="object-contain"
-              />
-            </div>
-          </div>
+        
+{/* RIGHT VISUAL */}
+<div className="relative flex items-center justify-center min-h-[340px] sm:min-h-[420px]">
+
+  {/* Ambient glow */}
+  <div className="absolute w-[320px] h-[320px] sm:w-[430px] sm:h-[430px] rounded-full bg-amber-400/[0.08] blur-[70px]" />
+
+  {/* Decorative orbital rings */}
+  <div className="absolute w-[280px] h-[280px] sm:w-[370px] sm:h-[370px] rounded-full border border-cyan-900/[0.08] rotate-[-25deg]" />
+  <div className="absolute w-[220px] h-[220px] sm:w-[290px] sm:h-[290px] rounded-full border border-amber-500/[0.12] rotate-45" />
+
+  {/* Main illustration */}
+  <div className="relative z-10 flex items-center justify-center w-64 h-64 sm:w-[340px] sm:h-[340px]">
+
+    {/* Central abstract composition */}
+    <div className="absolute inset-8 rounded-[40%] bg-gradient-to-br from-[#e9eee9] via-[#f5eee1] to-[#f8f7f4] rotate-[-12deg]" />
+
+    {/* Floating glass sphere */}
+    <div className="absolute top-5 right-8 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-[inset_-8px_-8px_20px_rgba(120,70,0,0.18),0_15px_30px_rgba(217,119,6,0.16)]" />
+
+    {/* Main book */}
+    <div className="relative mt-8 w-44 h-32 sm:w-56 sm:h-40">
+
+      {/* Left page */}
+      <div className="absolute left-0 top-0 w-1/2 h-full rounded-l-2xl bg-white border border-slate-200 shadow-[-8px_12px_25px_rgba(5,51,69,0.10)] -skew-y-6 origin-bottom-right">
+        <div className="absolute top-7 left-5 right-4 space-y-2">
+          <div className="h-1.5 w-12 rounded-full bg-amber-400" />
+          <div className="h-1 w-full rounded-full bg-slate-200" />
+          <div className="h-1 w-4/5 rounded-full bg-slate-200" />
+          <div className="h-1 w-full rounded-full bg-slate-200" />
+        </div>
+      </div>
+
+      {/* Right page */}
+      <div className="absolute right-0 top-0 w-1/2 h-full rounded-r-2xl bg-[#fffdf8] border border-slate-200 shadow-[8px_12px_25px_rgba(5,51,69,0.10)] skew-y-6 origin-bottom-left">
+        <div className="absolute top-7 left-4 right-5 space-y-2">
+          <div className="h-1.5 w-10 rounded-full bg-cyan-800" />
+          <div className="h-1 w-full rounded-full bg-slate-200" />
+          <div className="h-1 w-4/5 rounded-full bg-slate-200" />
+          <div className="h-1 w-full rounded-full bg-slate-200" />
+        </div>
+      </div>
+
+      {/* Book spine */}
+      <div className="absolute left-1/2 top-0 h-full w-1.5 -translate-x-1/2 rounded-full bg-amber-500/70" />
+    </div>
+
+    {/* Graduation cap */}
+    <div className="absolute -top-2 left-5 sm:left-8 rotate-[-12deg]">
+      <div className="relative">
+        <div className="h-1.5 w-20 sm:w-24 rounded-full bg-[#053345] shadow-lg" />
+        <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[42px] border-r-[42px] border-b-[20px] border-l-transparent border-r-transparent border-b-[#06485a] sm:border-l-[50px] sm:border-r-[50px] sm:border-b-[24px]" />
+        <div className="absolute -top-5 right-0 h-7 w-1 rounded-full bg-amber-500 rotate-[-25deg]" />
+      </div>
+    </div>
+
+    {/* Floating geometric accents */}
+    <div className="absolute bottom-5 right-0 h-12 w-12 sm:h-16 sm:w-16 rounded-2xl bg-[#053345] rotate-[18deg] shadow-xl flex items-center justify-center">
+      <div className="h-5 w-5 rounded-full border-2 border-amber-400" />
+    </div>
+
+    <div className="absolute top-20 -left-3 h-5 w-5 rounded-md bg-amber-500 rotate-45 shadow-lg" />
+
+    <div className="absolute bottom-12 left-2 h-3 w-3 rounded-full bg-cyan-800" />
+
+    {/* Small sparkles */}
+    <div className="absolute top-12 right-0 text-amber-500 text-2xl">✦</div>
+    <div className="absolute bottom-0 left-16 text-cyan-800 text-xl">✧</div>
+
+  </div>
+
+  {/* Bottom caption */}
+  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap">
+    <p className="text-xs tracking-[0.22em] uppercase font-semibold text-cyan-900/60">
+      Learn · Explore · Move Forward
+    </p>
+  </div>
+
+</div>
+
 
         </div>
       </div>

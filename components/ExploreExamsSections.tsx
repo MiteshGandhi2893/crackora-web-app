@@ -8,6 +8,7 @@ import "swiper/css";
 import { API_BASE_URL } from "@/services/api.service";
 import { Entrance } from "@/interfaces/entrance-interface";
 import { getCachedExams } from "@/services/EntranceCache";
+import { FiBookOpen } from "react-icons/fi";
 
 /**
  * Homepage "Explore Exams" section, shown as a horizontal slider.
@@ -92,7 +93,22 @@ export function ExploreExamsSection() {
   return (
     <section className="bg-[#f8f7f4] py-20 px-4 sm:px-8 lg:px-5 scroll-mt-24" id="examsSection">
       <div className="max-w-7xl mx-auto">
-        <h2 className="mb-5 font-serif text-2xl lg:text-3xl xl:text-4xl text-cyan-900/90 leading-tight tracking-tight">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E17100]/25 bg-[#E17100]/10 px-3.5 py-2 mb-5">
+                         <FiBookOpen size={15} className="text-[#E17100]" />
+                         <span className="text-[10px] sm:text-[11px] font-extrabold tracking-[0.13em] text-[#053345] uppercase">
+                           Entrance Exams
+                         </span>
+                       </div>
+           
+            <h2
+              id="why-crackora-heading"
+              className="
+        text-[30px] sm:text-4xl lg:text-[42px]
+        font-bold tracking-[-0.035em]
+        leading-[1.15] mb-10
+        text-[#053345]
+      "
+            >
           MCA Exams <span className="text-amber-600">We Cover</span>
         </h2>
 
