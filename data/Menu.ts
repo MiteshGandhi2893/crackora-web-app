@@ -24,12 +24,12 @@ export const baseMenu: Menu[] = [
     href: "#",
     icon: BiFile,
   },
-  {
-    id: "results",
-    label: "Results",
-    href: "/results",
-    icon: GrAchievement ,
-  },
+  // {
+  //   id: "results",
+  //   label: "Results",
+  //   href: "/results",
+  //   icon: GrAchievement ,
+  // },
   {
     id: "free-tools",
     label: "Tools",
