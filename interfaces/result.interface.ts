@@ -2,7 +2,7 @@
 // here, but a "display order" field is almost always a numeric sort index
 // (0, 1, 2 …) rather than a true/false flag. It's implemented as given below
 // (a checkbox), but double check this isn't meant to be `number`.
-export interface Testimonial {
+export interface StudentResult {
   id: string;
   fullname: string;
   designation: string;
@@ -13,6 +13,8 @@ export interface Testimonial {
   rating: number;
   entrance_id: string;
   exam_id: string;
+  entrance_title?: string;
+  exam_title?: string;
   course_package_id: string;
   category: string;
   photo_url: string;
@@ -33,20 +35,8 @@ export interface GetTestimonialsParams {
 
 
 
-export interface TestimonialListResponse {
-  success: boolean;
-  data: Testimonial[];
-  pagination: {
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-    hasNext: boolean;
-    hasPrev: boolean;
-  };
-}
 
-export interface TestimonialResponse {
+export interface ResultListResponse {
   success: boolean;
-  data: Testimonial;
+  data: StudentResult[];
 }

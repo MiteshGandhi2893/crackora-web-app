@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 // ⚠️ Adjust these labels to match the exact `label` strings in your
 // data/Menu.ts baseMenu array. Anything NOT in FREE_LABELS falls into
 // the "paid" group by default (so Dashboard sits with login/profile).
-const FREE_LABELS = ["Exams", "Previous Papers", "Tools", "Blogs", "Dashboard"];
+const FREE_LABELS = ["Exams", "Previous Papers", "Tools", "Blogs", "Dashboard", "Results"];
 
 export function Navbar({
   mobile = false,

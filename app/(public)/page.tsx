@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { TopPackages } from "@/components/TopPackages";
 import { ExploreExamsSection } from "@/components/ExploreExamsSections";
 import CollegeComparisonSection from "@/components/CollegeComparisionSection";
+import { Results } from "@/components/Testimonials";
 
 // ✅ Keep SSR ON (default) → better LCP + SEO
 const WhyCrackora = dynamic(() =>
@@ -25,7 +26,7 @@ const CounsellingSection = dynamic(() =>
 );
 
 const Testimonials = dynamic(() =>
-  import("@/components/Testimonials").then((mod) => mod.Testimonials),
+  import("@/components/Testimonials").then((mod) => mod.Results),
 );
 
 // ✅ Disable SSR ONLY for heavy interactive section
@@ -105,12 +106,12 @@ export default function Home() {
       </div>
       <TopPackages />
       {/* ✅ Below-the-fold → dynamically loaded */}
+      <Results />
       <WhyCrackora />
-      <ToolsSection />
       <CollegeComparisonSection />
+      <ToolsSection />
       <McaJourneySection />
       {/* <FoundersFocus/> */}
-      <Testimonials />
       <CounsellingSection />
 
     </>

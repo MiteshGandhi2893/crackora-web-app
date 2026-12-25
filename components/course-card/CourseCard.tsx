@@ -23,7 +23,6 @@ export function CoursePackageCard({
     onClose?.();
   };
 
-
   return (
     <div
       className="group relative bg-white rounded-2xl overflow-hidden shadow shadow-amber-600/20
@@ -42,6 +41,23 @@ export function CoursePackageCard({
           className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
         />
       </div>
+
+      {/* Christmas Offer */}
+      {["mock_test", "ebook"].includes(
+        topPackage.category?.toLowerCase() || "",
+      ) && (
+        <div className="bg-green-700 px-3 py-2 flex items-center justify-center gap-2">
+          <span className="text-amber-300 text-xs">🎄</span>
+          <span className="text-white text-[11px] sm:text-xs font-extrabold tracking-wide">
+            EXTRA 20% OFF on checkout
+          </span>
+          <span className="text-amber-300 text-xs">🎄</span>
+
+          {/* <span className="text-white/80 text-[10px] sm:text-[11px] font-medium">
+            Christmas Offer
+          </span> */}
+        </div>
+      )}
 
       {/* Body — flex-1 so it stretches, keeping the footer aligned across cards */}
       <div className="flex-1 flex flex-col px-4 py-3 gap-2">

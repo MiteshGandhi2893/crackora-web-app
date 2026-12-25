@@ -1,9 +1,9 @@
 import { Menu } from "@/interfaces/menu.interface";
 import { BiFile, BiSolidSpreadsheet, BiUser } from "react-icons/bi";
 import { TbToolsOff } from "react-icons/tb";
-import { RiMindMap } from "react-icons/ri";
 import { BsChatLeftText } from "react-icons/bs";
 import { BiDice4 } from "react-icons/bi";
+import { GrAchievement } from "react-icons/gr";
 
 export const baseMenu: Menu[] = [
   {
@@ -23,6 +23,12 @@ export const baseMenu: Menu[] = [
     label: "Previous Papers",
     href: "#",
     icon: BiFile,
+  },
+  {
+    id: "results",
+    label: "Results",
+    href: "/results",
+    icon: GrAchievement ,
   },
   {
     id: "free-tools",

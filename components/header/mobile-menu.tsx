@@ -18,7 +18,7 @@ import { useAuth } from "@/providers/AuthProvider";
 import { LoginStatus } from "../app-buttons/login-button";
 import { getCachedExams } from "@/services/EntranceCache";
 
-import { MenuPackage, PackageCategory } from "@/interfaces/CoursePackage.interface";
+import { MenuPackage } from "@/interfaces/CoursePackage.interface";
 import { paperSetService } from "@/services/previouspaperset.service";
 import {
   Entrance as PaperEntrance,

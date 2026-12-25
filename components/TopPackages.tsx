@@ -317,6 +317,21 @@ export function TopPackages() {
                         </div>
                       )}
                     </div>
+
+                    {/* View All Packages */}
+                    <div className="flex justify-center mt-7">
+                      <button
+                        onClick={() => (window.location.href = "/courses")}
+                        className="inline-flex items-center justify-center gap-2 rounded-xl
+      border border-[#053345] bg-[#053345] px-7 py-3 cursor-pointer
+      text-sm font-semibold text-white shadow-md
+      transition-all duration-200
+      hover:bg-[#07465b] hover:border-[#07465b] hover:-translate-y-0.5"
+                      >
+                        View All Packages
+                        <span className="text-lg leading-none">→</span>
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <ComingSoon />
