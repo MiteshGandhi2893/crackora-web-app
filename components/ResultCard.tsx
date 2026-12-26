@@ -3,9 +3,13 @@
 import { StudentResult } from "@/interfaces/result.interface";
 import { apiService } from "@/services/api.service";
 import Image from "next/image";
+import { GrAchievement } from "react-icons/gr";
 
 export function ResultCard({ result: r }: { result: StudentResult }) {
-
+  const formatAchievement = (value: number | null): string => {
+    if (value === null || value === undefined) return "";
+    return Number(value).toString();
+  };
   return (
     <li className="h-full">
       <article
@@ -13,20 +17,21 @@ export function ResultCard({ result: r }: { result: StudentResult }) {
       rounded-2xl bg-[#f8f7f4] border border-gray-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/20 shadow-xl "
       >
         {/* Achievement */}
-        <div className="relative flex min-h-[125px] flex-col justify-center overflow-hidden bg-[#eae6dd] px-5 py-4">
-          <div className="absolute -right-8 -bottom-12 h-32 w-32 rounded-full border-[20px] border-white/25 pointer-events-none" />
-
+        <div className="relative flex min-h-[125px] flex-col justify-center overflow-hidden bg-cyan-950 px-5 py-4">
           <div className="relative z-10">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#053345]/55">
-              Student Achievement
-            </p>
+            <div className="flex justify-between">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/77">
+                Student Achievement
+              </p>
+              <span><GrAchievement className="w-7 h-7 text-amber-400"/></span>
+            </div>
 
-            <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-[#053345] line-clamp-2 break-words">
-              {r.achievement || "Success Story"}
+            <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold leading-tight tracking-tight text-cyan-100 line-clamp-2 break-words">
+              {r.marks_type} - {formatAchievement(r.achievement)}
             </h3>
 
             {r.exam_title && (
-              <p className="mt-1.5 text-xs font-semibold tracking-wider text-amber-800 truncate">
+              <p className="mt-1.5 text-xs font-semibold tracking-wider text-amber-400 truncate">
                 {r.exam_title}
               </p>
             )}

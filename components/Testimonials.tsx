@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -20,11 +21,11 @@ export function Results() {
     let cancelled = false;
 
     resultService
-      .getResults()
+      .getTopperResults()
       .then((res) => {
-        if (!cancelled) setResults(res.data.slice(0, 4));
+        if (!cancelled) setResults(res.data);
       })
-      .catch((err) => console.error("Failed to load results", err))
+      .catch((err) => console.error("Failed to load topper results", err))
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
@@ -65,21 +66,40 @@ export function Results() {
           </p>
         </div>
 
-        {/* Mobile Swiper */}
-        <div className="sm:hidden -mx-5 px-5 pb-8">
+        {/* Swiper - All Screen Sizes */}
+        <div className="-mx-5 px-5 pb-8 sm:mx-0 sm:px-0">
           {loading ? (
-            <div className="min-h-[360px] rounded-2xl bg-slate-200 motion-safe:animate-pulse" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5">
+              {[...Array(4)].map((_, i) => (
+                <div
+                  key={i}
+                  className="min-h-[360px] rounded-2xl bg-slate-200 motion-safe:animate-pulse"
+                />
+              ))}
+            </div>
           ) : (
             <Swiper
               modules={[Pagination]}
-              slidesPerView={1.12}
               spaceBetween={16}
               pagination={{
                 clickable: true,
               }}
               grabCursor
-              className="results-swiper !pb-8
-"
+              breakpoints={{
+                640: {
+                  slidesPerView: 2,
+                  spaceBetween: 20,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 20,
+                },
+                1536: {
+                  slidesPerView: 4,
+                  spaceBetween: 20,
+                },
+              }}
+              className="results-swiper !pb-8"
             >
               {results.map((r) => (
                 <SwiperSlide key={r.id} className="!h-auto">
@@ -88,20 +108,6 @@ export function Results() {
               ))}
             </Swiper>
           )}
-        </div>
-
-        {/* Desktop Grid */}
-        <div className="hidden sm:block">
-          <ul className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5">
-            {loading
-              ? [...Array(4)].map((_, i) => (
-                  <li
-                    key={i}
-                    className="min-h-[360px] rounded-2xl bg-slate-200 motion-safe:animate-pulse"
-                  />
-                ))
-              : results.map((r) => <ResultCard key={r.id} result={r} />)}
-          </ul>
         </div>
 
         {/* CTA */}
@@ -115,8 +121,6 @@ export function Results() {
           </Link>
         </div>
       </div>
-
-
     </section>
   );
 }

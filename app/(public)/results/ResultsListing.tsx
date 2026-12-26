@@ -37,7 +37,7 @@ export function ResultsListing() {
     };
   }, []);
 
-  // Group results by examination
+  // Group results by examination and sort achievements.
   const groupedResults = useMemo(() => {
     const groups = new Map<
       string,
@@ -62,7 +62,41 @@ export function ResultsListing() {
       groups.get(key)!.results.push(result);
     });
 
-    return Array.from(groups.values());
+    return Array.from(groups.values()).map((group) => ({
+      ...group,
+      results: [...group.results].sort((a, b) => {
+        const achievementA =
+          a.achievement !== null && a.achievement !== undefined
+            ? Number(a.achievement)
+            : null;
+
+        const achievementB =
+          b.achievement !== null && b.achievement !== undefined
+            ? Number(b.achievement)
+            : null;
+
+        // Results without achievements appear at the bottom.
+        if (achievementA === null && achievementB === null) {
+          return Number(b.is_topper) - Number(a.is_topper);
+        }
+
+        if (achievementA === null) return 1;
+        if (achievementB === null) return -1;
+
+        // AIR: Lower rank number is better.
+        if (a.marks_type === "AIR" && b.marks_type === "AIR") {
+          if (achievementA !== achievementB) {
+            return achievementA - achievementB;
+          }
+        } else if (achievementA !== achievementB) {
+          // Marks / Percentile: Higher value is better.
+          return achievementB - achievementA;
+        }
+
+        // If achievement is equal, show toppers first.
+        return Number(b.is_topper) - Number(a.is_topper);
+      }),
+    }));
   }, [results]);
 
   const totalStudents = results.length;
@@ -350,8 +384,6 @@ export function ResultsListing() {
         </div>
       </section>
 
-
-     
     </main>
   );
 }

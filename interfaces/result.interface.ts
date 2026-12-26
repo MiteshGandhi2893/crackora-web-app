@@ -6,7 +6,7 @@ export interface StudentResult {
   id: string;
   fullname: string;
   designation: string;
-  achievement: string;
+  achievement: number;
   category_label: string;
   location: string;
   message: string;
@@ -21,6 +21,8 @@ export interface StudentResult {
   is_featured: boolean;
   is_active: boolean;
   display_order: boolean;
+  is_topper: boolean;
+  marks_type: string;
 }
 
 

@@ -106,7 +106,7 @@ export default function Home() {
       </div>
       <TopPackages />
       {/* ✅ Below-the-fold → dynamically loaded */}
-      {/* <Results /> */}
+      <Results />
       <WhyCrackora />
       <CollegeComparisonSection />
       <ToolsSection />
